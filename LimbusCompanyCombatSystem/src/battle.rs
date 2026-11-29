@@ -70,7 +70,10 @@ impl Battle {
     pub fn start_actions(&self) /* -> u64*/
     {
         loop {
-
+            // In terminal, select who to attack who, after that
+            // is figured out, when they press the start button, logic calculates
+            // everything and battle plays out. Delay all actions by a second so that
+            // User is able to see step by step of what is happening.
 
 
             // Last team standing wins the battle.
