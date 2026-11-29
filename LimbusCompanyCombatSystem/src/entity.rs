@@ -36,16 +36,38 @@ pub struct Entity {
 
 impl std::fmt::Display for Entity {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        /*
         writeln!(f, "NAME: {}", self.name)?;
         writeln!(f, "HP: {}", self.health)?;
         writeln!(f, "STAGGER_HP: {}", self.stagger_health)?;
         writeln!(f, "SP: {}", self.sanity)?;
         writeln!(f, "SPEED: {}", self.speed)?;
         writeln!(f, "\nSKILLS:")?;
+        */
 
+        writeln!(f, "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
+            "NAME", "HP", "STAGGER_HP", "SP", "SPEED"
+        )?;
+        
+        writeln!(f, "|{:-<17}|{:-<10}|{:-<14}|{:-<10}|{:-<10}|",
+            "", "", "", "", ""
+        )?;
+        
+
+        writeln!(f, "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
+            self.name,
+            self.health,
+            self.stagger_health,
+            self.sanity,
+            self.speed
+        )?;
+
+        /*
         for (index, skill) in self.skills.iter().enumerate() {
             writeln!(f, "SKILL: {} {}", index + 1, skill)?;
         }
+        */
+        
 
         Ok(())
     }

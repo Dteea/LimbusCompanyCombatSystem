@@ -66,8 +66,6 @@ impl Battle {
         // Clash logic
         // Left entity damage > Right Entity damage, Right takes damage and vice versa
         // A Tie keeps going until a coin rolls higher than other skill or clash reaches 99
-        println!("left dmg {}", left.skills[0].health_damage);
-        println!("right dmg {}", right.skills[0].health_damage);
         if left.skills[0].health_damage > right.skills[0].health_damage {
             right.take_skill_damage(&left.skills[0]);
             BattleResult::Win
@@ -83,15 +81,23 @@ impl Battle {
 
     pub fn start(&mut self) /* -> u64*/
     {
+        // Logic should work like this:
+        // Battles always start turn 1
+        // User inputs what they want to do
+        // When input is finalized, begin calculation logic
+        // clash against entities, if either of their hp falls to 0, remove them from the vector.
         loop {
             // Delay so you can see what is happening, eventually pause and wait on user input.
             thread::sleep(Duration::from_millis(500));
-            // Last team standing wins the battle.
 
+            println!("{}", self._left_team[0]);
+            println!("{}", self._right_team[0]);
+            // User input
             self.calculate();
 
             self.turn_count += 1;
 
+            // Last team standing wins the battle.
             if self._left_team.is_empty() {
                 println!("You lose...");
                 break;

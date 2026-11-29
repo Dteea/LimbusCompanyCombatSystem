@@ -12,6 +12,6 @@ mod skills;
 
 fn main() {
     let mut battle = battle::Battle::_new_random();
-    
+
     battle.start();
 }
