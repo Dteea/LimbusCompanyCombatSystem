@@ -85,6 +85,7 @@ impl Battle {
         // Battles always start turn 1
         // User inputs what they want to do
         // When input is finalized, begin calculation logic
+        // Apply status effects
         // clash against entities, if either of their hp falls to 0, remove them from the vector.
         loop {
             // Delay so you can see what is happening, eventually pause and wait on user input.

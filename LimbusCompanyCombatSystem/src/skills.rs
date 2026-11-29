@@ -41,18 +41,16 @@ impl Skill {
     }
 
     pub fn new_random() -> Self {
-        let rng = rand::rng();
+        let mut rng = rand::rng();
 
         Self {
-            name: rng
-                .clone()
+            name: (&mut rng) 
                 .sample_iter(&Alphanumeric)
                 .take(10)
                 .map(char::from)
                 .collect(),
-            health_damage: rng.clone().random_range(MIN_DAMAGE..=MAX_DAMAGE),
+            health_damage: rng.random_range(MIN_DAMAGE..=MAX_DAMAGE),
             stagger_damage: rng
-                .clone()
                 .random_range(MIN_STAGGER_DAMAGE..=MAX_STAGGER_DAMAGE),
         }
     }

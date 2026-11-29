@@ -97,7 +97,7 @@ impl Entity {
     /// directly here in the method for your needs. Defaults are provided with the consts.
     pub fn new_random() -> Self {
         // Seeding stuff
-        let rng = rand::rng();
+        let mut rng = rand::rng();
 
         Self {
             // Might need to find a better way instead of cloning.
@@ -105,18 +105,17 @@ impl Entity {
             // Create a random alphanumeric name that is 10 characters long with iterators!
             // Neat field init that I didn't know about so I don't have to create variables and then add them here, but I might mix and match
             // for code clarity if it needs to be
-            name: rng
-                .clone()
+            name: (&mut rng)
                 .sample_iter(&Alphanumeric)
                 // Can replace with better name generator or change the length of random string.
                 .take(10)
                 .map(char::from)
                 .collect(),
-            health: rng.clone().random_range(MIN_HP..=MAX_HP),
-            stagger_health: rng.clone().random_range(MIN_STAGGER_HP..=MAX_STAGGER_HP),
+            health: rng.random_range(MIN_HP..=MAX_HP),
+            stagger_health: rng.random_range(MIN_STAGGER_HP..=MAX_STAGGER_HP),
             // Sanity starts at 0 and can go negative or positive, up to 100. It helps determine if the skill will land or not
             sanity: 0,
-            speed: rng.clone().random_range(MIN_SPEED..=MAX_SPEED),
+            speed: rng.random_range(MIN_SPEED..=MAX_SPEED),
             skills: [
                 Skill::new_random(),
                 Skill::new_random(),
