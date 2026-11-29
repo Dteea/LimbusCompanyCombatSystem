@@ -1,9 +1,17 @@
 // Doney Tran
 // 11/17/26
-// CS423
+
 
 use crate::entity::Entity;
-use rand::RngExt;
+use std::thread;
+use std::time::Duration;
+//use rand::RngExt;
+
+pub enum BattleResult {
+    Win,
+    Lose,
+    Tie, 
+}
 
 const MAX_ENTITES: u64 = 5;
 
@@ -14,9 +22,9 @@ const MAX_ENTITES: u64 = 5;
 /// Left is the main team where you will be controlling your characters.
 #[derive(Debug, Clone)]
 pub struct Battle {
-    turn_count: u64,
-    _left_team: Vec<Entity>,
-    _right_team: Vec<Entity>,
+    pub turn_count: u64,
+    pub _left_team: Vec<Entity>,
+    pub _right_team: Vec<Entity>,
     // Work ok targetting and redirection of skills later if possible
     //_targets: u64
     // move random function into here if implementing coins on skills.
@@ -32,17 +40,17 @@ impl Battle {
         }
     }
     pub fn _new_random() -> Self {
-        let rng = rand::rng();
+        //let mut rng = rand::rng();
 
         Self {
             turn_count: 1,
             _left_team: vec![
-                Entity::new_random();
-                rng.clone().random_range(1..=MAX_ENTITES) as usize
+                Entity::new_random(); 1
+                //rng.clone().random_range(1..=MAX_ENTITES) as usize
             ],
             _right_team: vec![
-                Entity::new_random();
-                rng.clone().random_range(1..=MAX_ENTITES) as usize
+                Entity::new_random(); 1
+                //rng.clone().random_range(1..=MAX_ENTITES) as usize
             ],
         }
     }
@@ -53,34 +61,56 @@ impl Battle {
     // Don't know if I should call clash a bunch of times or do it 
     // all at once, probably stick to the first
     //pub fn clash_team(&mut self) {todo!()}
-    pub fn clash(left: &mut Entity, right: &mut Entity) {
+    pub fn clash(left: &mut Entity, right: &mut Entity) -> BattleResult {
         // For now test with skill 1
         // Clash logic
         // Left entity damage > Right Entity damage, Right takes damage and vice versa
         // A Tie keeps going until a coin rolls higher than other skill or clash reaches 99
+        println!("left dmg {}", left.skills[0].health_damage);
+        println!("right dmg {}", right.skills[0].health_damage);
         if left.skills[0].health_damage > right.skills[0].health_damage {
             right.take_skill_damage(&left.skills[0]);
-        } else if left.skills[0].health_damage > right.skills[0].health_damage {
+            BattleResult::Win
+        } else if right.skills[0].health_damage > left.skills[0].health_damage {
             left.take_skill_damage(&right.skills[0]);
+            BattleResult::Lose
         } else {
-            todo!("make tie")
+            println!("tie");
+            BattleResult::Tie
         }
+
     }
 
-    pub fn start_actions(&self) /* -> u64*/
+    pub fn start(&mut self) /* -> u64*/
     {
         loop {
-
-
-
+            // Delay so you can see what is happening, eventually pause and wait on user input.
+            thread::sleep(Duration::from_millis(500));
             // Last team standing wins the battle.
+
+            self.calculate();
+
+            self.turn_count += 1;
+
             if self._left_team.is_empty() {
-                println!("You win!");
+                println!("You lose...");
                 break;
             } else if self._right_team.is_empty() {
-                println!("You lose...");
+                println!("You win!");
                 break;
             }
         }
+    }
+
+    pub fn calculate(&mut self) {
+        Battle::clash(&mut self._left_team[0],&mut self._right_team[0]);
+        if self._left_team[0]._is_dead() {
+            self._left_team.pop();
+        } 
+
+        else if self._right_team[0]._is_dead() {
+            self._right_team.pop();
+        }
+
     }
 }

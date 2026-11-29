@@ -113,8 +113,8 @@ impl Entity {
 
     /// This method takes in a damage source in the form of a skill and subtracts it from the Entity's health and stagger health.
     pub fn take_skill_damage(&mut self, skill: &Skill) {
-        let _ = self.health.saturating_sub(skill.health_damage);
-        let _ = self.health.saturating_sub(skill.stagger_damage);
+        self.health = self.health.saturating_sub(skill.health_damage);
+        self.stagger_health = self.health.saturating_sub(skill.stagger_damage);
     }
 
     pub fn _is_dead(&self) -> bool {
