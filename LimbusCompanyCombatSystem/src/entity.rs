@@ -10,7 +10,7 @@ use rand::{RngExt, distr::Alphabetic};
 //const MIN_SANITY: i64 = -45;
 //const MAX_SANITY: i64 = 45;
 
-const MIN_HP: u64 = 1;
+const MIN_HP: u64 = 50;
 const MAX_HP: u64 = 200;
 
 const MIN_STAGGER_HP: u64 = 30;

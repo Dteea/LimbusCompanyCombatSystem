@@ -14,7 +14,7 @@ pub enum BattleResult {
     Tie,
 }
 
-const MAX_ENTITES: u64 = 5;
+const MAX_ENTITES: u64 = 3;
 
 /// This struct has components that make up a battle. An example battle starts like this:
 /// We have Entities on the left side fighting against Entities on the right side. The battle will be keeping track of the game
@@ -43,18 +43,12 @@ impl Battle {
         }
     }
     pub fn new_random() -> Self {
-        //let mut rng = rand::rng();
+        let mut rng = rand::rng();
 
         Self {
             turn_count: 1,
-            _left_team: vec![
-                Entity::new_random(); 1
-                //rng.clone().random_range(1..=MAX_ENTITES) as usize
-            ],
-            _right_team: vec![
-                Entity::new_random(); 1
-                //rng.clone().random_range(1..=MAX_ENTITES) as usize
-            ],
+            _left_team: (0..rng.random_range(1..=MAX_ENTITES)).map(|_| Entity::new_random()).collect(),
+            _right_team: (0..rng.random_range(1..=MAX_ENTITES)).map(|_| Entity::new_random()).collect(),
             actions: vec![],
         }
     }
@@ -207,7 +201,7 @@ impl Battle {
 
         // Right team attacks left team
         for i in 0..self._right_team.len() {
-            let skill_index = rng.random_range(0..self._left_team[i].skills.len());
+            let skill_index = rng.random_range(0..self._right_team[i].skills.len());
 
             let alive_targets: Vec<usize> = self
                 ._left_team

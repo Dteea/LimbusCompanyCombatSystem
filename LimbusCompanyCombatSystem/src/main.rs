@@ -21,10 +21,12 @@ fn main() {
 
     loop {
         thread::sleep(Duration::from_millis(500));
+        println!("TEAM 1");
         for team in &battle._left_team {
             println!("{}", team)
         }
 
+        println!("TEAM 2");
         for team in &battle._right_team {
             println!("{}", team)
         }
@@ -32,6 +34,15 @@ fn main() {
         battle.resolve_actions();
 
         if let Some(winner) = battle.check_victory() {
+            println!("TEAM 1");
+            for team in &battle._left_team {
+                println!("{}", team)
+            }
+            
+            println!("TEAM 2");
+            for team in &battle._right_team {
+            println!("{}", team)
+        }
             println!("{winner:?} team wins!");
             break;
         }
