@@ -3,7 +3,7 @@
 // CS423
 
 use crate::skills::*;
-use rand::{RngExt, distr::{Alphabetic}};
+use rand::{RngExt, distr::Alphabetic};
 
 // Default constants to change the random range of generating a random entity with it's attributes. Change it however you like!
 // May make this into inputs for program or have another function handle it.
@@ -139,6 +139,6 @@ impl Entity {
     }
 
     pub fn _is_dead(&self) -> bool {
-        self.health.eq(&0)
+        self.health == 0
     }
 }

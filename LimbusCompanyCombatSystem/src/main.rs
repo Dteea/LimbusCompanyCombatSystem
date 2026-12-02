@@ -5,8 +5,9 @@
 // TODO: For feature, add coloring to terminal using either owo-colors or colored cargo crate. Look at Rust interface UI's for terminal.
 #![allow(dead_code)]
 
-use action::*;
 use battle::*;
+use std::thread;
+use std::time::Duration;
 mod action;
 mod battle;
 mod entity;
@@ -15,46 +16,26 @@ mod skills;
 //use crate::skills::*;
 
 fn main() {
+    // Generate a random battle
+    let mut battle = Battle::new_random();
 
-        // Generate a random battle
-        let mut battle = Battle::new_random();
-
-        // Display the initial teams
-        println!("=== BATTLE START ===");
-        println!("Left Team:");
-        for entity in &battle._left_team {
-            println!("{entity}");
+    loop {
+        thread::sleep(Duration::from_millis(500));
+        for team in &battle._left_team {
+            println!("{}", team)
         }
 
-        println!("Right Team:");
-        for entity in &battle._right_team {
-            println!("{entity}");
+        for team in &battle._right_team {
+            println!("{}", team)
         }
-
-        // Create a test action
-        let action = Action::new(
-            EntityID {
-                team: Team::Left,
-                index: 0,
-            },
-            1, // Skill index
-            EntityID {
-                team: Team::Right,
-                index: 0,
-            },
-        );
-
-        // Add the action to the queue
-        battle.add_action(action);
-
-        // Resolve all queued actions
+        battle.generate_actions();
         battle.resolve_actions();
 
-        // Display the result
-        println!("\n=== AFTER ACTION ===");
-        println!("Right Team:");
-        for entity in &battle._right_team {
-            println!("{entity}");
+        if let Some(winner) = battle.check_victory() {
+            println!("{winner:?} team wins!");
+            break;
         }
-    
+
+        battle.turn_count += 1;
+    }
 }

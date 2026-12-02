@@ -3,6 +3,7 @@
 
 use crate::action::*;
 use crate::entity::Entity;
+use rand::RngExt;
 use std::thread;
 use std::time::Duration;
 //use rand::RngExt;
@@ -151,7 +152,7 @@ impl Battle {
         // for loop.
         let mut actions = std::mem::take(&mut self.actions);
 
-        // sort_by_key does ascending order, so that means we sort from lowest to high. In this case with speed, 
+        // sort_by_key does ascending order, so that means we sort from lowest to high. In this case with speed,
         // I want higher speed to act first, so we use reverse to sort from highest to lowest.
         actions.sort_by_key(|action| {
             let attacker = match action.attacker.team {
@@ -165,6 +166,90 @@ impl Battle {
         // Go through and execute all actions.
         for action in actions {
             self.execute_action(action);
+        }
+    }
+
+    pub fn generate_actions(&mut self) {
+        self.actions.clear();
+
+        let mut rng = rand::rng();
+
+        // Left team attacks right team
+        for i in 0..self._left_team.len() {
+            let skill_index = rng.random_range(0..self._left_team[i].skills.len());
+
+            let alive_targets: Vec<usize> = self
+                ._right_team
+                .iter()
+                .enumerate()
+                .filter(|(_, entity)| !entity._is_dead())
+                .map(|(index, _)| index)
+                .collect();
+
+            if alive_targets.is_empty() {
+                break;
+            }
+
+            let target_index = alive_targets[rng.random_range(0..alive_targets.len())];
+
+            self.actions.push(Action::new(
+                EntityID {
+                    team: Team::Left,
+                    index: i,
+                },
+                skill_index,
+                EntityID {
+                    team: Team::Right,
+                    index: target_index,
+                },
+            ));
+        }
+
+        // Right team attacks left team
+        for i in 0..self._right_team.len() {
+            let skill_index = rng.random_range(0..self._left_team[i].skills.len());
+
+            let alive_targets: Vec<usize> = self
+                ._left_team
+                .iter()
+                .enumerate()
+                .filter(|(_, entity)| !entity._is_dead())
+                .map(|(index, _)| index)
+                .collect();
+
+            if alive_targets.is_empty() {
+                break;
+            }
+
+            let target_index = alive_targets[rng.random_range(0..alive_targets.len())];
+            self.actions.push(Action::new(
+                EntityID {
+                    team: Team::Right,
+                    index: i,
+                },
+                skill_index,
+                EntityID {
+                    team: Team::Left,
+                    index: target_index,
+                },
+            ));
+        }
+    }
+
+    pub fn is_team_dead(&self, team: Team) -> bool {
+        match team {
+            Team::Left => self._left_team.iter().all(|entity| entity._is_dead()),
+            Team::Right => self._right_team.iter().all(|entity| entity._is_dead()),
+        }
+    }
+
+    pub fn check_victory(&self) -> Option<Team> {
+        if self.is_team_dead(Team::Left) {
+            Some(Team::Right)
+        } else if self.is_team_dead(Team::Right) {
+            Some(Team::Left)
+        } else {
+            None
         }
     }
 }
