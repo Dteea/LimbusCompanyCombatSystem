@@ -38,11 +38,11 @@ fn main() {
             for team in &battle._left_team {
                 println!("{}", team)
             }
-            
+
             println!("TEAM 2");
             for team in &battle._right_team {
-            println!("{}", team)
-        }
+                println!("{}", team)
+            }
             println!("{winner:?} team wins!");
             break;
         }
