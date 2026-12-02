@@ -15,7 +15,7 @@ const MAX_STAGGER_DAMAGE: u64 = 10;
 // *DEF move it into another file!
 #[derive(Debug, Clone)]
 pub struct Skill {
-    name: String,
+    pub name: String,
     pub health_damage: u64,
     pub stagger_damage: u64,
 }
@@ -44,14 +44,14 @@ impl Skill {
         let mut rng = rand::rng();
 
         Self {
-            name: (&mut rng) 
+            name: (&mut rng)
                 .sample_iter(&Alphanumeric)
                 .take(10)
                 .map(char::from)
                 .collect(),
             health_damage: rng.random_range(MIN_DAMAGE..=MAX_DAMAGE),
-            stagger_damage: rng
-                .random_range(MIN_STAGGER_DAMAGE..=MAX_STAGGER_DAMAGE),
+            // Implement base stagger damage depending on the skill instead of random?
+            stagger_damage: rng.random_range(MIN_STAGGER_DAMAGE..=MAX_STAGGER_DAMAGE),
         }
     }
 }

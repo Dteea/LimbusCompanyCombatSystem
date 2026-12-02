@@ -3,7 +3,7 @@
 // CS423
 
 use crate::skills::*;
-use rand::{RngExt, distr::Alphanumeric};
+use rand::{RngExt, distr::{Alphabetic}};
 
 // Default constants to change the random range of generating a random entity with it's attributes. Change it however you like!
 // May make this into inputs for program or have another function handle it.
@@ -18,7 +18,7 @@ const MAX_STAGGER_HP: u64 = 50;
 
 // Set to random number for now, but the gameplay loop will change it every turn in the battle based on rng.
 const MIN_SPEED: u64 = 1;
-const MAX_SPEED: u64 = 20;
+const MAX_SPEED: u64 = 7;
 
 /// This struct describes what an "Entity" is for this project. Most of the fields are unsigned and do not need negative values except for sanity
 /// which is one of the unique mechanics.
@@ -45,21 +45,22 @@ impl std::fmt::Display for Entity {
         writeln!(f, "\nSKILLS:")?;
         */
 
-        writeln!(f, "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
+        writeln!(
+            f,
+            "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
             "NAME", "HP", "STAGGER_HP", "SP", "SPEED"
         )?;
-        
-        writeln!(f, "|{:-<17}|{:-<10}|{:-<14}|{:-<10}|{:-<10}|",
+
+        writeln!(
+            f,
+            "|{:-<17}|{:-<10}|{:-<14}|{:-<10}|{:-<10}|",
             "", "", "", "", ""
         )?;
-        
 
-        writeln!(f, "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
-            self.name,
-            self.health,
-            self.stagger_health,
-            self.sanity,
-            self.speed
+        writeln!(
+            f,
+            "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
+            self.name, self.health, self.stagger_health, self.sanity, self.speed
         )?;
 
         /*
@@ -67,7 +68,6 @@ impl std::fmt::Display for Entity {
             writeln!(f, "SKILL: {} {}", index + 1, skill)?;
         }
         */
-        
 
         Ok(())
     }
@@ -106,7 +106,7 @@ impl Entity {
             // Neat field init that I didn't know about so I don't have to create variables and then add them here, but I might mix and match
             // for code clarity if it needs to be
             name: (&mut rng)
-                .sample_iter(&Alphanumeric)
+                .sample_iter(&Alphabetic)
                 // Can replace with better name generator or change the length of random string.
                 .take(10)
                 .map(char::from)
@@ -135,7 +135,7 @@ impl Entity {
     /// This method takes in a damage source in the form of a skill and subtracts it from the Entity's health and stagger health.
     pub fn take_skill_damage(&mut self, skill: &Skill) {
         self.health = self.health.saturating_sub(skill.health_damage);
-        self.stagger_health = self.health.saturating_sub(skill.stagger_damage);
+        self.stagger_health = self.stagger_health.saturating_sub(skill.stagger_damage);
     }
 
     pub fn _is_dead(&self) -> bool {

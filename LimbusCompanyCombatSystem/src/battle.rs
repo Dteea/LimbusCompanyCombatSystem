@@ -1,7 +1,7 @@
 // Doney Tran
 // 11/17/26
 
-
+use crate::action::*;
 use crate::entity::Entity;
 use std::thread;
 use std::time::Duration;
@@ -10,7 +10,7 @@ use std::time::Duration;
 pub enum BattleResult {
     Win,
     Lose,
-    Tie, 
+    Tie,
 }
 
 const MAX_ENTITES: u64 = 5;
@@ -25,21 +25,23 @@ pub struct Battle {
     pub turn_count: u64,
     pub _left_team: Vec<Entity>,
     pub _right_team: Vec<Entity>,
+    pub actions: Vec<Action>,
     // Work ok targetting and redirection of skills later if possible
     //_targets: u64
     // move random function into here if implementing coins on skills.
 }
 
 impl Battle {
-    pub fn _new(_left_team: Vec<Entity>, _right_team: Vec<Entity>) -> Self {
+    pub fn new(_left_team: Vec<Entity>, _right_team: Vec<Entity>, actions: Vec<Action>) -> Self {
         Self {
             // Turn always start at 1
             turn_count: 1,
             _left_team,
             _right_team,
+            actions,
         }
     }
-    pub fn _new_random() -> Self {
+    pub fn new_random() -> Self {
         //let mut rng = rand::rng();
 
         Self {
@@ -52,13 +54,14 @@ impl Battle {
                 Entity::new_random(); 1
                 //rng.clone().random_range(1..=MAX_ENTITES) as usize
             ],
+            actions: vec![],
         }
     }
 
     // TODO: Figure out how to pick which skill to use, and check
     // Suppose to use rng for coins, but for now keep simple
     // Maybe return the index of which entity won
-    // Don't know if I should call clash a bunch of times or do it 
+    // Don't know if I should call clash a bunch of times or do it
     // all at once, probably stick to the first
     //pub fn clash_team(&mut self) {todo!()}
     pub fn clash(left: &mut Entity, right: &mut Entity) -> BattleResult {
@@ -76,7 +79,6 @@ impl Battle {
             println!("tie");
             BattleResult::Tie
         }
-
     }
 
     pub fn start(&mut self) /* -> u64*/
@@ -86,7 +88,8 @@ impl Battle {
         // User inputs what they want to do
         // When input is finalized, begin calculation logic
         // Apply status effects
-        // clash against entities, if either of their hp falls to 0, remove them from the vector.
+        // Clash against entities, if either of their hp falls to 0, remove them from the vector.
+        // When there is no entites in the vector, the corresponding team wins. In this case if left is empty, you lose!
         loop {
             // Delay so you can see what is happening, eventually pause and wait on user input.
             thread::sleep(Duration::from_millis(500));
@@ -110,14 +113,58 @@ impl Battle {
     }
 
     pub fn calculate(&mut self) {
-        Battle::clash(&mut self._left_team[0],&mut self._right_team[0]);
+        // For loop to cycle if there is a tie
+        Battle::clash(&mut self._left_team[0], &mut self._right_team[0]);
         if self._left_team[0]._is_dead() {
             self._left_team.pop();
-        } 
-
-        else if self._right_team[0]._is_dead() {
+        } else if self._right_team[0]._is_dead() {
             self._right_team.pop();
         }
+    }
 
+    pub fn add_action(&mut self, action: Action) {
+        self.actions.push(action);
+    }
+
+    pub fn execute_action(&mut self, action: Action) {
+        // Retrieve the skill from the attacker
+        let skill = match action.attacker.team {
+            Team::Left => &self._left_team[action.attacker.index].skills[action.skill_index],
+            Team::Right => &self._right_team[action.attacker.index].skills[action.skill_index],
+        };
+
+        // Clone the skill so we can mutably borrow the target
+        let skill = skill.clone();
+
+        // Retrieve the target
+        let target = match action.target.team {
+            Team::Left => &mut self._left_team[action.target.index],
+            Team::Right => &mut self._right_team[action.target.index],
+        };
+
+        // Apply damage
+        target.take_skill_damage(&skill);
+    }
+
+    pub fn resolve_actions(&mut self) {
+        // Take any actions out from Battle so that for can use it to iterate through, otherwise there is a conflict with borrowing with the
+        // for loop.
+        let mut actions = std::mem::take(&mut self.actions);
+
+        // sort_by_key does ascending order, so that means we sort from lowest to high. In this case with speed, 
+        // I want higher speed to act first, so we use reverse to sort from highest to lowest.
+        actions.sort_by_key(|action| {
+            let attacker = match action.attacker.team {
+                Team::Left => &self._left_team[action.attacker.index],
+                Team::Right => &self._right_team[action.attacker.index],
+            };
+
+            std::cmp::Reverse(attacker.speed)
+        });
+
+        // Go through and execute all actions.
+        for action in actions {
+            self.execute_action(action);
+        }
     }
 }
