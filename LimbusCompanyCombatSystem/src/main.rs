@@ -12,6 +12,7 @@ mod action;
 mod battle;
 mod entity;
 mod skills;
+mod ui;
 
 //use crate::skills::*;
 

@@ -13,7 +13,7 @@ const MAX_STAGGER_DAMAGE: u64 = 10;
 
 // Option to move into it's own module if I really want it.
 // *DEF move it into another file!
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Skill {
     pub name: String,
     pub health_damage: u64,
