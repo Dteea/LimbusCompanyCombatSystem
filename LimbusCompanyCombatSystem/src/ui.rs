@@ -2,8 +2,8 @@
 // 12/2/26
 // CS423
 
+use crate::action::*;
 use std::io::{self, Write};
-
 #[derive(Debug, Clone)]
 pub struct Ui;
 
@@ -14,25 +14,128 @@ impl Ui {
             println!("Choose your options below:");
             println!("1. Start Random Battle");
             println!("2. Quit");
+            // Love matching, you might be able to see the swap to matching for things that were using if statements, but there might be
+            // a mix if I haven't discovered that I can switch it.
             match Ui::get_input() {
                 1 => {
                     println!("hello");
-                    break
+                    break;
                 }
 
                 2 => {
                     println!("Exiting! Have a great day!");
-                    break
+                    break;
                 }
-                
-                _ => {
-                    break
-                }
+
+                _ => break,
             }
         }
     }
 
-    pub fn battle_menu() {
+    pub fn display_battle_options() {
+        loop {
+            println!("1. Select Character");
+            println!("2. View Battle Status");
+            println!("3. End Turn");
+            println!("4. Exit Battle");
+            match Ui::get_input() {
+                1 => {
+                    println!("hello");
+                    break;
+                }
+
+                2 => {
+                    println!("Exiting! Have a great day!");
+                    break;
+                }
+
+                3 => break,
+                4 => break,
+                _ => break,
+            }
+        }
+    }
+
+    pub fn display_entity_options() {
+        loop {
+            
+            // for n amount of characters on left team, display their name
+            println!("1. Select Character");
+            println!("2. View Battle Status");
+            println!("3. End Turn");
+            println!("4. Exit Battle");
+            match Ui::get_input() {
+                1 => {
+                    println!("hello");
+                    break;
+                }
+
+                2 => {
+                    println!("Exiting! Have a great day!");
+                    break;
+                }
+
+                3 => break,
+                4 => break,
+                _ => break,
+            }
+        }
+    }
+
+    pub fn display_skill_options() {
+        loop {
+            
+            // for n amount of characters on left team, display their name
+            println!("1. Select Character");
+            println!("2. View Battle Status");
+            println!("3. End Turn");
+            println!("4. Exit Battle");
+            match Ui::get_input() {
+                1 => {
+                    println!("hello");
+                    break;
+                }
+
+                2 => {
+                    println!("Exiting! Have a great day!");
+                    break;
+                }
+
+                3 => break,
+                4 => break,
+                _ => break,
+            }
+        }
+    }
+    /* 
+    pub fn display_battle(battle: &battle) {
+        for entity in &battle._left_team {
+            Ui::display_entity(false, entity);
+        }
+
+        // Selected is always false for now since we are only controlling the left side 
+        for entity in &battle._right_team {
+            Ui::display_entity(false, entity);
+        }
+    }
+    */
+    pub fn display_entity(selected: bool, id: &EntityID) {
+        let entity = match id.team {
+            Team::Left => "■",
+            Team::Right => "R■",
+        };
+
+        print!("{}", entity);
+
+        match selected {
+            true => {
+                print!(" ▲ ");
+            }
+
+            false => {
+                print!("   ");
+            }
+        }
 
     }
 
@@ -47,14 +150,12 @@ impl Ui {
             match Ui::parse_input(&input) {
                 Some(num) => return num,
                 None => {
-                    println!("Invalid input. Please only select from the numbers displayed on menus!")
-                    
+                    println!(
+                        "Invalid input. Please only select from the numbers displayed on menus!"
+                    )
                 }
-
             }
         }
-
-
     }
 
     pub fn parse_input(input: &str) -> Option<u64> {
@@ -63,9 +164,8 @@ impl Ui {
             1 => match input.parse::<u64>() {
                 Ok(num) => Some(num),
                 Err(_) => None,
-            }
-            _ => None
+            },
+            _ => None,
         }
     }
-
 }
