@@ -5,7 +5,6 @@
 // TODO: For feature, add coloring to terminal using either owo-colors or colored cargo crate. Look at Rust interface UI's for terminal.
 #![allow(dead_code)]
 
-
 mod action;
 mod battle;
 mod entity;
@@ -14,18 +13,15 @@ mod ui;
 
 //use crate::skills::*;
 
-fn main() {
-
-}
-
+fn main() {}
 
 #[test]
 fn random_battle() {
     use battle::*;
-        // Generate a random battle
+    // Generate a random battle
     let mut battle = Battle::new_random();
     loop {
-        /* 
+        /*
         thread::sleep(Duration::from_millis(500));
         println!("TEAM 1");
         for team in &battle._left_team {
@@ -40,7 +36,6 @@ fn random_battle() {
         battle.generate_actions();
         battle.resolve_actions();
 
-        
         if let Some(winner) = battle.check_victory() {
             println!("TEAM 1");
             for team in &battle._left_team {

@@ -276,7 +276,7 @@ impl Battle {
         }
     }
 
-    /// This is a helper function to see if either team has won. Winning means all entities of one team are dead (0 hp). 
+    /// This is a helper function to see if either team has won. Winning means all entities of one team are dead (0 hp).
     /// It will return an option that contains the winning team as an enum. Otherwise None is returned.
     pub fn check_victory(&self) -> Option<Team> {
         if self.is_team_dead(Team::Left) {
