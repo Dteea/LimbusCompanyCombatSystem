@@ -2,8 +2,18 @@
 // 12/2/26
 // CS423
 
-use crate::{action::{self}, battle::{self, Battle}};
-use std::io::{self, Write};
+use std::io::{Write};
+use std::io;
+use crate::{
+    action::{self},
+    battle::{self, Battle},
+};
+
+pub enum BattleChoice {
+    EndTurn,
+    Exit,
+}
+
 #[derive(Debug, Clone)]
 pub struct Ui;
 
@@ -21,8 +31,7 @@ impl Ui {
             match Ui::get_input() {
                 1 => {
                     let mut battle = battle::Battle::new_random();
-                    Ui::display_battle_options(&mut battle);
-                    break;
+                    Ui::run_battle(&mut battle);
                 }
 
                 2 => {
@@ -31,14 +40,51 @@ impl Ui {
                 }
 
                 _ => {
-                    println!("I dont know how you got here...");
-                    std::process::exit(1);
+                    println!("Please select 1 or 2");
                 }
             }
         }
     }
 
-    pub fn display_battle_options(battle: &mut Battle) {
+    pub fn run_battle(battle: &mut Battle) {
+        loop {
+            println!("TURN {}", battle.turn_count);
+
+            match Ui::display_battle_options(battle) {
+                BattleChoice::Exit => {
+                    println!("Leaving Battle");
+                    return;
+                }
+
+                BattleChoice::EndTurn => {
+                    println!("BEFORE");
+                    Ui::print_teams(battle);
+
+                    let player_actions = std::mem::take(&mut battle.actions);
+                    battle.generate_actions();
+                    battle.actions.extend(player_actions);
+                    battle.resolve_actions();
+
+                    println!("AFTER");
+                    Ui::print_teams(battle);
+
+                    match battle.check_victory() {
+                        Some(action::Team::Left) => {
+                            println!("you win!");
+                            return;
+                        }
+                        Some(action::Team::Right) => {
+                            println!("you lose...");
+                            return;
+                        }
+                        None => battle.turn_count += 1,
+                    }
+                }
+            }
+        }
+    }
+
+    pub fn display_battle_options(battle: &mut Battle) -> BattleChoice {
         loop {
             println!("========BATTLE MENU==========");
             println!("1. Select Character");
@@ -46,45 +92,26 @@ impl Ui {
             println!("3. End Turn");
             println!("4. Exit Battle");
             println!("========END BATTLE MENU======");
+
             match Ui::get_input() {
-                1 => {
-                    Ui::display_character(battle);
-                }
-
-                2 => {
-                    Ui::display_battle(battle);
-                }
-
-                3 => {
-                    println!("BEFORE");
-                    println!("TEAM 1");
-                    for team in &battle._left_team {
-                        println!("{}", team)
-                    }
-
-                    println!("TEAM 2");
-                    for team in &battle._right_team {
-                        println!("{}", team)
-                    }
-                    battle.resolve_actions();
-                    println!("AFTER");
-                    println!("TEAM 1");
-                    for team in &battle._left_team {
-                        println!("{}", team)
-                    }
-
-                    println!("TEAM 2");
-                    for team in &battle._right_team {
-                        println!("{}", team)
-                    }
-                    break;
-                }
-                4 => {
-                    println!("Exiting! Have a great day!");
-                    return;
-                }
-                _ => break,
+                1 => Ui::display_character(battle),
+                2 => Ui::display_battle(battle),
+                3 => return BattleChoice::EndTurn,
+                4 => return BattleChoice::Exit,
+                _ => println!("Please choose a number from 1 to 4"),
             }
+        }
+    }
+
+    pub fn print_teams(battle: &Battle) {
+        println!("TEAM 1");
+        for team in &battle._left_team {
+            println!("{}", team)
+        }
+
+        println!("TEAM 2");
+        for team in &battle._right_team {
+            println!("{}", team)
         }
     }
 
@@ -92,7 +119,11 @@ impl Ui {
         loop {
             println!("========CHARACTER MENU==========");
             for (index, characters) in battle._left_team.iter().enumerate() {
-                println!("{}. {}", index + 1, characters.name);
+                if characters._is_dead() {
+                    println!("{}. {} (DEAD)", index + 1, characters.name);
+                } else {
+                    println!("{}. {}", index + 1, characters.name);
+                }
             }
             println!("{}. Go back to battle", battle._left_team.len() + 1);
             println!("========END CHARACTER MENU======");
@@ -106,17 +137,22 @@ impl Ui {
 
             if input >= 1 && input <= (battle._left_team.len() as u64) {
                 let selected_index = (input - 1) as usize;
-                Ui::display_skill_options(battle, selected_index);
-                return;
+                if battle._left_team[selected_index]._is_dead() {
+                    println!("character unable to act");
+                } else if Ui::display_skill_options(battle, selected_index) {
+                    return;
+                }
+            } else {
+                println!("Please choose a valid character.")
             }
         }
     }
-    pub fn display_skill_options(battle: &mut Battle, char_index: usize) {
+    pub fn display_skill_options(battle: &mut Battle, char_index: usize) -> bool {
         loop {
             // for the selected character, list what skill they can pick
             println!("========SKILLS========");
-            for (index,skill) in battle._left_team[char_index].skills.iter().enumerate() {
-                println!("{}. {}", index+1, skill);
+            for (index, skill) in battle._left_team[char_index].skills.iter().enumerate() {
+                println!("{}. {}", index + 1, skill);
             }
             println!("4. Go back to character menu");
             println!("======END SKILLS======");
@@ -124,40 +160,54 @@ impl Ui {
 
             match input {
                 1..=3 => {
-                    Ui::display_target(battle, char_index, input-1);
-                    return;
+                    if Ui::display_target(battle, char_index, input - 1) {
+                        return true;
+                    }
                 }
 
-                _ => break,
+                4 => return false,
+                _ => println!("Please select from 1 to 4"),
             }
-            
-
         }
     }
 
-    pub fn display_target(battle: &mut Battle, attacker_index: usize, skill_index: usize) {
-         loop {
+    pub fn display_target(battle: &mut Battle, attacker_index: usize, skill_index: usize) -> bool {
+        loop {
             println!("========TARGETS==========");
             for (index, characters) in battle._right_team.iter().enumerate() {
-                println!("{}. {}", index + 1, characters.name);
+                if characters._is_dead() {
+                    println!("{}. {} (DEAD)", index + 1, characters.name);
+                } else {
+                    println!("{}. {}", index + 1, characters.name);
+                }
             }
-            println!("{}. Go back to skill select", battle._left_team.len() + 1);
+            println!("{}. Go back to skill select", battle._right_team.len() + 1);
             println!("========END TARGETS MENU======");
 
             let input = Ui::get_input();
 
             // Exit
-            if input == (battle._left_team.len() + 1) as u64 {
-                return;
+            if input == (battle._right_team.len() + 1) as u64 {
+                return false;
             }
 
             if input >= 1 && input <= (battle._right_team.len() as u64) {
-                let attacker = action::EntityID::new(action::Team::Left, attacker_index);
-                let target = action::EntityID::new(action::Team::Right, (input - 1) as usize);
-                let action = action::Action::new(attacker, skill_index, target);
-                battle.add_action(action);
-                println!("Added action");
-                return;
+                let target_index = (input - 1) as usize;
+                if battle._right_team[target_index]._is_dead() {
+                    println!("That enemy is already down.");
+                } else {
+                    let attacker = action::EntityID::new(action::Team::Left, attacker_index);
+                    let target = action::EntityID::new(action::Team::Right, (input - 1) as usize);
+                    let action = action::Action::new(attacker, skill_index, target);
+                    battle.add_action(action);
+                    println!("Added action");
+                    return true;
+                }
+            } else {
+                println!(
+                    "Please select a number from 1 to {}",
+                    battle._right_team.len() + 1
+                );
             }
         }
     }

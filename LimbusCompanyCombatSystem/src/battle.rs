@@ -11,7 +11,7 @@ pub enum BattleResult {
     Tie,
 }
 
-const MAX_ENTITES: u64 = 3;
+const MAX_ENTITES: u64 = 1;
 
 /// This struct has components that make up a battle. An example battle starts like this:
 /// We have Entities on the left side fighting against Entities on the right side. The battle will be keeping track of the game
@@ -74,6 +74,7 @@ impl Battle {
     /// randomly select a skill and a target as as an action to currently alive entities. Use this function if you don't want to do any manual
     /// targeting and for testing quickly to see the battle.
     pub fn generate_actions(&mut self) {
+        // Find only right side's and clear later
         self.actions.clear();
 
         let mut rng = rand::rng();
@@ -289,7 +290,4 @@ impl Battle {
         }
     }
 
-    pub fn entities_count(&self) -> usize {
-        self._left_team.iter().count() + self._right_team.iter().count()
-    }
 }

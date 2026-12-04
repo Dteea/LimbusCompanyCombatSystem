@@ -10,8 +10,8 @@ use rand::{RngExt, distr::Alphabetic};
 //const MIN_SANITY: i64 = -45;
 //const MAX_SANITY: i64 = 45;
 
-const MIN_HP: u64 = 50;
-const MAX_HP: u64 = 200;
+const MIN_HP: u64 = 10;
+const MAX_HP: u64 = 20;
 
 const MIN_STAGGER_HP: u64 = 30;
 const MAX_STAGGER_HP: u64 = 50;
@@ -127,10 +127,12 @@ impl Entity {
     // Utilize enum types n error stuff later
     // *Make it take in a skill??
     /// This method takes in a damage source and subtracts it from the Entity's health and stagger health.
+    /*
     pub fn take_damage(&mut self, health_damage: u64, stagger_damage: u64) {
         self.health = self.health.saturating_sub(health_damage);
         self.stagger_health = self.stagger_health.saturating_sub(stagger_damage);
     }
+    */
 
     /// This method takes in a damage source in the form of a skill and subtracts it from the Entity's health and stagger health.
     pub fn take_skill_damage(&mut self, skill: &Skill) {

@@ -12,7 +12,7 @@ pub struct EntityID {
 
 impl EntityID {
     pub fn new(team: Team, index: usize) -> Self {
-        Self {team, index}
+        Self { team, index }
     }
 }
 
