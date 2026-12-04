@@ -2,12 +2,12 @@
 // 12/2/26
 // CS423
 
-use std::io::{Write};
-use std::io;
 use crate::{
     action::{self},
     battle::{self, Battle},
 };
+use std::io;
+use std::io::Write;
 
 pub enum BattleChoice {
     EndTurn,
@@ -18,6 +18,9 @@ pub enum BattleChoice {
 pub struct Ui;
 
 impl Ui {
+    /// This function displays all the options to choose from. Currently I have it setup so that it will generate
+    /// random teams on both sides so that you don't have to come up with them and also to test everything out and see if
+    /// the combat works correctly.
     pub fn display_menu() {
         loop {
             println!("======================================================");
@@ -46,6 +49,9 @@ impl Ui {
         }
     }
 
+    /// This function actually kicks off the battle between both teams. It will show the turn count and print out
+    /// The status of entites on both sides. It continues until one team achieves victory and will print out a message
+    /// that you won. You will be then taken back to the main display menu to either continue or exit the program.
     pub fn run_battle(battle: &mut Battle) {
         loop {
             println!("TURN {}", battle.turn_count);
@@ -58,15 +64,16 @@ impl Ui {
 
                 BattleChoice::EndTurn => {
                     println!("BEFORE");
-                    Ui::print_teams(battle);
+                    Ui::display_team(battle);
 
+                    // Lazy way just separate the player actions then generate for the right team and put it back. Bandaid solution.
                     let player_actions = std::mem::take(&mut battle.actions);
                     battle.generate_actions();
                     battle.actions.extend(player_actions);
                     battle.resolve_actions();
 
                     println!("AFTER");
-                    Ui::print_teams(battle);
+                    Ui::display_team(battle);
 
                     match battle.check_victory() {
                         Some(action::Team::Left) => {
@@ -84,6 +91,8 @@ impl Ui {
         }
     }
 
+    /// This function displays the options that the player(left team) can take. Depending on choice,
+    /// It will return an enum to signal to the battle to end a turn or to exit.
     pub fn display_battle_options(battle: &mut Battle) -> BattleChoice {
         loop {
             println!("========BATTLE MENU==========");
@@ -103,7 +112,8 @@ impl Ui {
         }
     }
 
-    pub fn print_teams(battle: &Battle) {
+    /// This is a helper function that loops through both teams' entities in the battle.
+    pub fn display_team(battle: &Battle) {
         println!("TEAM 1");
         for team in &battle._left_team {
             println!("{}", team)
@@ -115,6 +125,10 @@ impl Ui {
         }
     }
 
+    /// This function displays all of the player's (left team's) entities including dead ones. Again like the rest
+    /// of the displays, you can navigate back to the battle whenever you want to.
+    // Debating if dead entites should be removed from the vector and also just skip displaying them. Don't think I have
+    // enough time to make that logic happen, make game = very hard.
     pub fn display_character(battle: &mut Battle) {
         loop {
             println!("========CHARACTER MENU==========");
@@ -147,6 +161,9 @@ impl Ui {
             }
         }
     }
+
+    /// This function will display all the skills the selected character has, should always be 3 printed. It returns true
+    /// if a skill was selected to be passed on for other functions to make decisions. Otherwise false.
     pub fn display_skill_options(battle: &mut Battle, char_index: usize) -> bool {
         loop {
             // for the selected character, list what skill they can pick
@@ -171,6 +188,8 @@ impl Ui {
         }
     }
 
+    /// This function displays all the targets (right team) and also will display the dead entities as well. It returns true
+    /// if a target was selected. Again the bool is used for other functions to make decision and also when to navigate back.
     pub fn display_target(battle: &mut Battle, attacker_index: usize, skill_index: usize) -> bool {
         loop {
             println!("========TARGETS==========");
@@ -212,6 +231,8 @@ impl Ui {
         }
     }
 
+    // Old function when I first wrote what I thought the battle should look like, display turns out to be really difficult layout wise
+    // so I think I'll keep it simple. Was gonna do all the layout stuff with the Ratatui crate.
     pub fn display_battle(battle: &Battle) {
         println!("Left Team");
         for entity in &battle._left_team {
@@ -225,6 +246,8 @@ impl Ui {
         println!();
     }
 
+    /// This function is the main entry for players to select and navigate through the program. For now we will
+    /// only accept numbers 1-9 and any other input is rejected. It returns the number entered.
     pub fn get_input() -> u64 {
         let mut input = String::new();
 
@@ -244,6 +267,8 @@ impl Ui {
         }
     }
 
+    /// This helper function works with the user input to make sure that a number is entered in and that
+    /// we will only accept one digit. It returns a wrapped u64.
     pub fn parse_input(input: &str) -> Option<u64> {
         let input = input.trim();
         match input.len() {
