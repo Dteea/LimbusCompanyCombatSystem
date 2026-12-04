@@ -39,14 +39,13 @@ impl Ui {
         loop {
             println!("========BATTLE MENU==========");
             println!("1. Select Character");
-            Ui::display_character(battle); 
             println!("2. View Battle Status");
             println!("3. End Turn");
             println!("4. Exit Battle");
             println!("========END BATTLE MENU======");
             match Ui::get_input() {
                 1 => {
-                    Ui::display_skill_options(battle);
+                    Ui::display_character(battle);
                     break;
                 }
 
@@ -63,19 +62,33 @@ impl Ui {
     }
 
     pub fn display_character(battle: &mut Battle) {
-        for (index, characters) in battle._left_team.iter().enumerate() {
-            print!("{} {}", index+1, characters);
-        }
+        loop {
+            println!("========CHARACTER MENU==========");
+            for (index, characters) in battle._left_team.iter().enumerate() {
+                println!("{}. {}", index+1, characters.name);
+            }
+            println!("{}. Exit Battle", battle._left_team.len() + 1);
+            println!("========END CHARACTER MENU======");
 
+            let input = Ui::get_input(); 
+
+            // Exit
+            if input == (battle._left_team.len() + 1) as u64 {
+                break;
+            }
+
+            if input >= 1 && input <= (battle._left_team.len() as u64) {
+                let selected_index = (input - 1) as usize;
+                Ui::display_skill_options(battle, selected_index);
+            }
+        }
     }
-    pub fn display_skill_options(battle: &mut Battle) {
+    pub fn display_skill_options(battle: &mut Battle, index: usize) {
         loop {
             // for the selected character, list what skill they can pick
             println!("========SKILLS========");
-            for characters in &battle._left_team {
-                for skill in &characters.skills {
-                    println!("{}", skill);
-                }
+            for skill in &battle._left_team[index].skills {
+                println!("{}", skill);
             }
             println!("4. Clear selection and move back to battle");
             println!("======END SKILLS======");
@@ -102,14 +115,16 @@ impl Ui {
     }
     
     pub fn display_battle(battle: &Battle) {
-        for entity in 0..battle._left_team.len() {
-            print!("{} {}", "■", battle._left_team[entity].name);
+        println!("Left Team");
+        for entity in &battle._left_team {
+            print!("■{} ", entity.name);
         }
-
-        // Selected is always false for now since we are only controlling the left side
-        for entity in 0..=battle._right_team.len() {
-            println!("{} {}", "R■", entity+1);
+        println!();
+        println!("\nRight Team");
+        for entity in &battle._right_team {
+            print!("R■ {} ", entity.name);
         }
+        
     }
     
 

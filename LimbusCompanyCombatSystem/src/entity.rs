@@ -25,9 +25,9 @@ const MAX_SPEED: u64 = 7;
 #[derive(Debug, Clone)]
 pub struct Entity {
     pub name: String,
-    health: u64,
-    stagger_health: u64,
-    sanity: i64,
+    pub health: u64,
+    pub stagger_health: u64,
+    pub sanity: i64,
     pub speed: u64,
     pub skills: [Skill; 3],
 }

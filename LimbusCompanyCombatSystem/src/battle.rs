@@ -287,4 +287,8 @@ impl Battle {
             None
         }
     }
+
+    pub fn entities_count(&self) -> usize {
+        self._left_team.iter().count() + self._right_team.iter().count()
+    }
 }
