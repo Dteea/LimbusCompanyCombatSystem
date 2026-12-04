@@ -78,7 +78,8 @@ impl Battle {
 
         let mut rng = rand::rng();
 
-        // Left team attacks right team
+        // Left team attacks right team, uncomment if you want to step through a completely random battle.
+        /*
         for i in 0..self._left_team.len() {
             let skill_index = rng.random_range(0..self._left_team[i].skills.len());
 
@@ -108,7 +109,7 @@ impl Battle {
                 },
             ));
         }
-
+        */
         // Right team attacks left team
         for i in 0..self._right_team.len() {
             let skill_index = rng.random_range(0..self._right_team[i].skills.len());

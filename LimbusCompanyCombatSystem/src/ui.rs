@@ -30,7 +30,10 @@ impl Ui {
                     std::process::exit(0);
                 }
 
-                _ => break,
+                _ => {
+                    println!("I dont know how you got here...");
+                    std::process::exit(1);
+                }
             }
         }
     }
@@ -53,7 +56,27 @@ impl Ui {
                 }
 
                 3 => {
-                    // call battle.resolve
+                    println!("BEFORE");
+                    println!("TEAM 1");
+                    for team in &battle._left_team {
+                        println!("{}", team)
+                    }
+
+                    println!("TEAM 2");
+                    for team in &battle._right_team {
+                        println!("{}", team)
+                    }
+                    battle.resolve_actions();
+                    println!("AFTER");
+                    println!("TEAM 1");
+                    for team in &battle._left_team {
+                        println!("{}", team)
+                    }
+
+                    println!("TEAM 2");
+                    for team in &battle._right_team {
+                        println!("{}", team)
+                    }
                     break;
                 }
                 4 => {
@@ -84,6 +107,7 @@ impl Ui {
             if input >= 1 && input <= (battle._left_team.len() as u64) {
                 let selected_index = (input - 1) as usize;
                 Ui::display_skill_options(battle, selected_index);
+                return;
             }
         }
     }
@@ -101,6 +125,7 @@ impl Ui {
             match input {
                 1..=3 => {
                     Ui::display_target(battle, char_index, input-1);
+                    return;
                 }
 
                 _ => break,
@@ -126,12 +151,13 @@ impl Ui {
                 return;
             }
 
-            let attacker = action::EntityID::new(action::Team::Left, attacker_index);
-            let target = action::EntityID::new(action::Team::Left, (input - 1) as usize);
-
             if input >= 1 && input <= (battle._right_team.len() as u64) {
+                let attacker = action::EntityID::new(action::Team::Left, attacker_index);
+                let target = action::EntityID::new(action::Team::Right, (input - 1) as usize);
                 let action = action::Action::new(attacker, skill_index, target);
                 battle.add_action(action);
+                println!("Added action");
+                return;
             }
         }
     }
