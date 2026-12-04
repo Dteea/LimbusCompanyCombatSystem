@@ -12,6 +12,7 @@ mod entity;
 
 #[path = "../skills.rs"]
 mod skills;
+
 fn main() {
     let _ = ui::Ui::display_menu();
 }

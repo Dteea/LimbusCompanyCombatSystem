@@ -2,7 +2,7 @@
 // 12/2/26
 // CS423
 
-use crate::{battle::{self, Battle}};
+use crate::{action::{self}, battle::{self, Battle}};
 use std::io::{self, Write};
 #[derive(Debug, Clone)]
 pub struct Ui;
@@ -27,7 +27,7 @@ impl Ui {
 
                 2 => {
                     println!("Exiting! Have a great day!");
-                    break;
+                    std::process::exit(0);
                 }
 
                 _ => break,
@@ -46,16 +46,20 @@ impl Ui {
             match Ui::get_input() {
                 1 => {
                     Ui::display_character(battle);
-                    break;
                 }
 
                 2 => {
                     Ui::display_battle(battle);
-                    break;
                 }
 
-                3 => break,
-                4 => break,
+                3 => {
+                    // call battle.resolve
+                    break;
+                }
+                4 => {
+                    println!("Exiting! Have a great day!");
+                    return;
+                }
                 _ => break,
             }
         }
@@ -65,16 +69,16 @@ impl Ui {
         loop {
             println!("========CHARACTER MENU==========");
             for (index, characters) in battle._left_team.iter().enumerate() {
-                println!("{}. {}", index+1, characters.name);
+                println!("{}. {}", index + 1, characters.name);
             }
-            println!("{}. Exit Battle", battle._left_team.len() + 1);
+            println!("{}. Go back to battle", battle._left_team.len() + 1);
             println!("========END CHARACTER MENU======");
 
-            let input = Ui::get_input(); 
+            let input = Ui::get_input();
 
             // Exit
             if input == (battle._left_team.len() + 1) as u64 {
-                break;
+                return;
             }
 
             if input >= 1 && input <= (battle._left_team.len() as u64) {
@@ -83,37 +87,55 @@ impl Ui {
             }
         }
     }
-    pub fn display_skill_options(battle: &mut Battle, index: usize) {
+    pub fn display_skill_options(battle: &mut Battle, char_index: usize) {
         loop {
             // for the selected character, list what skill they can pick
             println!("========SKILLS========");
-            for skill in &battle._left_team[index].skills {
-                println!("{}", skill);
+            for (index,skill) in battle._left_team[char_index].skills.iter().enumerate() {
+                println!("{}. {}", index+1, skill);
             }
-            println!("4. Clear selection and move back to battle");
+            println!("4. Go back to character menu");
             println!("======END SKILLS======");
-            match Ui::get_input() {
-                1 => {
-                    println!("use s1");
-                    break;
+            let input = Ui::get_input() as usize;
+
+            match input {
+                1..=3 => {
+                    Ui::display_target(battle, char_index, input-1);
                 }
 
-                2 => {
-                    println!("use s2");
-                    break;
-                }
-
-                3 => {
-                    println!("use s3");
-                    break;
-                }
-
-                4 => break,
                 _ => break,
+            }
+            
+
+        }
+    }
+
+    pub fn display_target(battle: &mut Battle, attacker_index: usize, skill_index: usize) {
+         loop {
+            println!("========TARGETS==========");
+            for (index, characters) in battle._right_team.iter().enumerate() {
+                println!("{}. {}", index + 1, characters.name);
+            }
+            println!("{}. Go back to skill select", battle._left_team.len() + 1);
+            println!("========END TARGETS MENU======");
+
+            let input = Ui::get_input();
+
+            // Exit
+            if input == (battle._left_team.len() + 1) as u64 {
+                return;
+            }
+
+            let attacker = action::EntityID::new(action::Team::Left, attacker_index);
+            let target = action::EntityID::new(action::Team::Left, (input - 1) as usize);
+
+            if input >= 1 && input <= (battle._right_team.len() as u64) {
+                let action = action::Action::new(attacker, skill_index, target);
+                battle.add_action(action);
             }
         }
     }
-    
+
     pub fn display_battle(battle: &Battle) {
         println!("Left Team");
         for entity in &battle._left_team {
@@ -124,9 +146,8 @@ impl Ui {
         for entity in &battle._right_team {
             print!("R■ {} ", entity.name);
         }
-        
+        println!();
     }
-    
 
     pub fn get_input() -> u64 {
         let mut input = String::new();

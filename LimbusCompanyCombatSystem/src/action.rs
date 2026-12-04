@@ -10,6 +10,12 @@ pub struct EntityID {
     pub index: usize,
 }
 
+impl EntityID {
+    pub fn new(team: Team, index: usize) -> Self {
+        Self {team, index}
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct Action {
     pub attacker: EntityID,
