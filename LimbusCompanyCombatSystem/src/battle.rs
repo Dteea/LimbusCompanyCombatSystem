@@ -5,13 +5,8 @@ use crate::action::*;
 use crate::entity::Entity;
 use rand::RngExt;
 
-pub enum BattleResult {
-    Win,
-    Lose,
-    Tie,
-}
 
-const MAX_ENTITES: u64 = 1;
+const MAX_ENTITES: u64 = 2;
 
 /// This struct has components that make up a battle. An example battle starts like this:
 /// We have Entities on the left side fighting against Entities on the right side. The battle will be keeping track of the game
@@ -203,7 +198,7 @@ impl Battle {
     /// This function takes in two actions and expands it, finding which entity it belongs to and assigning it to attacker 1 and 2.
     /// It will then check the skill damage between the two entities and choose the one that has a higher damage value. The higher skill damage
     /// value will be subtracted to the entity that lost.
-    pub fn clash(&mut self, action1: &Action, action2: &Action) /*-> BattleResult*/
+    pub fn clash(&mut self, action1: &Action, action2: &Action) /*-> BttleResult*/
     {
         // Clash logic
         // Left entity damage > Right Entity damage, Right takes damage and vice versa
@@ -289,5 +284,4 @@ impl Battle {
             None
         }
     }
-
 }
