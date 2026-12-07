@@ -32,19 +32,8 @@ pub struct Entity {
     pub skills: [Skill; 3],
 }
 
-// Stub for damage types, might add later if it isn't complicated. For now stick to only just regular damage. Traits may be good for this.
-
 impl std::fmt::Display for Entity {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        /*
-        writeln!(f, "NAME: {}", self.name)?;
-        writeln!(f, "HP: {}", self.health)?;
-        writeln!(f, "STAGGER_HP: {}", self.stagger_health)?;
-        writeln!(f, "SP: {}", self.sanity)?;
-        writeln!(f, "SPEED: {}", self.speed)?;
-        writeln!(f, "\nSKILLS:")?;
-        */
-
         writeln!(
             f,
             "| {:^15} | {:^8} | {:^12} | {:^8} | {:^8} |",
@@ -63,18 +52,13 @@ impl std::fmt::Display for Entity {
             self.name, self.health, self.stagger_health, self.sanity, self.speed
         )?;
 
-        /*
-        for (index, skill) in self.skills.iter().enumerate() {
-            writeln!(f, "SKILL: {} {}", index + 1, skill)?;
-        }
-        */
-
         Ok(())
     }
 }
 
 impl Entity {
     // Construct Entity based on values passed in.
+    #[allow(unused)]
     pub fn new(
         name: String,
         health: u64,
@@ -124,15 +108,13 @@ impl Entity {
         }
     }
 
-    // Utilize enum types n error stuff later
-    // *Make it take in a skill??
-    /// This method takes in a damage source and subtracts it from the Entity's health and stagger health.
-    /*
+    /// This method takes in a damage source and subtracts it from the Entity's health and stagger health. Mainly for
+    /// testing
+    #[allow(unused)]
     pub fn take_damage(&mut self, health_damage: u64, stagger_damage: u64) {
         self.health = self.health.saturating_sub(health_damage);
         self.stagger_health = self.stagger_health.saturating_sub(stagger_damage);
     }
-    */
 
     /// This method takes in a damage source in the form of a skill and subtracts it from the Entity's health and stagger health.
     pub fn take_skill_damage(&mut self, skill: &Skill) {
@@ -143,4 +125,39 @@ impl Entity {
     pub fn _is_dead(&self) -> bool {
         self.health == 0
     }
+}
+
+#[test]
+fn take_dmg_subtracts() {
+    let name = "testing".to_string();
+    let health = 100;
+    let stagger_health = 50;
+    let sanity = 0;
+    let speed = 3;
+    let skills = [
+        Skill::new("Spiral Swing".to_string(), 10, 10),
+        Skill::new_random(),
+        Skill::new_random(),
+    ];
+    let mut e = Entity::new(name, health, stagger_health, sanity, speed, skills);
+
+    let name = "testing2".to_string();
+    let health = 50;
+    let stagger_health = 50;
+    let sanity = 0;
+    let speed = 1;
+    let skills = [
+        Skill::new("Slash".to_string(), 10, 10),
+        Skill::new_random(),
+        Skill::new_random(),
+    ];
+    let mut e2 = Entity::new(name, health, stagger_health, sanity, speed, skills);
+
+    e.take_damage(10, 10);
+    assert_eq!(e.health, 90);
+    assert_eq!(e.stagger_health, 40);
+
+    e2.take_skill_damage(&e.skills[0]);
+    assert_eq!(e2.health, 40);
+    assert_eq!(e2.stagger_health, 40);
 }

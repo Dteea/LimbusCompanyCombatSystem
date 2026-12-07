@@ -55,3 +55,19 @@ impl Skill {
         }
     }
 }
+
+#[test]
+fn clone_original() {
+    let skill = Skill::new_random();
+
+    assert_eq!(skill.clone(), skill);
+}
+
+#[test]
+fn new_set() {
+    let skill = Skill::new("Slash".to_string(), 10, 4);
+
+    assert_eq!(skill.name, "Slash");
+    assert_eq!(skill.health_damage, 10);
+    assert_eq!(skill.stagger_damage, 4);
+}

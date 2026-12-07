@@ -268,15 +268,28 @@ impl Ui {
     }
 
     /// This helper function works with the user input to make sure that a number is entered in and that
-    /// we will only accept one digit. It returns a wrapped u64.
+    /// we will only accept one digit. It returns a u64 option.
     pub fn parse_input(input: &str) -> Option<u64> {
         let input = input.trim();
-        match input.len() {
-            1 => match input.parse::<u64>() {
-                Ok(num) => Some(num),
-                Err(_) => None,
-            },
-            _ => None,
+
+        if input.len() == 1 {
+            input.parse::<u64>().ok()
+        } else {
+            None
         }
     }
+}
+
+#[test]
+fn parse_test() {
+    let i1 = Ui::parse_input("1");
+    let i2 = Ui::parse_input("98");
+    let i3 = Ui::parse_input("1hello");
+    let i4 = Ui::parse_input("wwwhj");
+    let i5 = Ui::parse_input("   ");
+    assert_eq!(i1, Some(1));
+    assert_eq!(i2, None);
+    assert_eq!(i3, None);
+    assert_eq!(i4, None);
+    assert_eq!(i5, None);
 }

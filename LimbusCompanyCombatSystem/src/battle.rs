@@ -1,10 +1,9 @@
 // Doney Tran
 // 11/17/26
 
-use crate::action::*;
 use crate::entity::Entity;
+use crate::{action::*};
 use rand::RngExt;
-
 
 const MAX_ENTITES: u64 = 2;
 
@@ -19,12 +18,12 @@ pub struct Battle {
     pub _left_team: Vec<Entity>,
     pub _right_team: Vec<Entity>,
     pub actions: Vec<Action>,
-    // Work ok targetting and redirection of skills later if possible
-    //_targets: u64
     // move random function into here if implementing coins on skills.
 }
 
 impl Battle {
+    // Might just get rid of this 
+    #[allow(unused)]
     pub fn new(_left_team: Vec<Entity>, _right_team: Vec<Entity>, actions: Vec<Action>) -> Self {
         Self {
             // Turn always start at 1
@@ -34,6 +33,7 @@ impl Battle {
             actions,
         }
     }
+
     pub fn new_random() -> Self {
         let mut rng = rand::rng();
 
@@ -49,64 +49,24 @@ impl Battle {
         }
     }
 
-    pub fn start(&mut self) /* -> u64*/
-    {
-        // Logic should work like this:
-        // Battles always start turn 1
-        // User inputs what they want to do
-        // When input is finalized, begin calculation logic
-        // Apply status effects
-        // Clash against entities, if either of their hp falls to 0, remove them from the vector.
-        // When there is no entites in the vector, the corresponding team wins. In this case if left is empty, you lose!
-        todo!()
-    }
-
     pub fn add_action(&mut self, action: Action) {
         self.actions.push(action);
     }
 
-    /// This function iterates through both the left and right teams assuming that there is at least one entity for both to go through. It will
-    /// randomly select a skill and a target as as an action to currently alive entities. Use this function if you don't want to do any manual
-    /// targeting and for testing quickly to see the battle.
+    /// This function iterates through right team assuming that there is at least one entity to go through. It will
+    /// randomly select a skill and a target on the left team as as an action to currently alive entities.
+    /// Use this function if you don't want to do any manual targeting and for testing quickly to see the battle.
     pub fn generate_actions(&mut self) {
-        // Find only right side's and clear later
+        //
         self.actions.clear();
 
         let mut rng = rand::rng();
 
-        // Left team attacks right team, uncomment if you want to step through a completely random battle.
-        /*
-        for i in 0..self._left_team.len() {
-            let skill_index = rng.random_range(0..self._left_team[i].skills.len());
-
-            let alive_targets: Vec<usize> = self
-                ._right_team
-                .iter()
-                .enumerate()
-                .filter(|(_, entity)| !entity._is_dead())
-                .map(|(index, _)| index)
-                .collect();
-
-            if alive_targets.is_empty() {
-                break;
-            }
-
-            let target_index = alive_targets[rng.random_range(0..alive_targets.len())];
-
-            self.actions.push(Action::new(
-                EntityID {
-                    team: Team::Left,
-                    index: i,
-                },
-                skill_index,
-                EntityID {
-                    team: Team::Right,
-                    index: target_index,
-                },
-            ));
-        }
-        */
+      
         // Right team attacks left team
+        // Loop through all entities on the right team, randomly pick a skill from the 3, then find all the alive targets
+        // from the left team, then queue up an action.
+
         for i in 0..self._right_team.len() {
             let skill_index = rng.random_range(0..self._right_team[i].skills.len());
 
@@ -123,7 +83,8 @@ impl Battle {
             }
 
             let target_index = alive_targets[rng.random_range(0..alive_targets.len())];
-            self.actions.push(Action::new(
+
+            let action = Action::new(
                 EntityID {
                     team: Team::Right,
                     index: i,
@@ -133,7 +94,10 @@ impl Battle {
                     team: Team::Left,
                     index: target_index,
                 },
-            ));
+            );
+
+            self.add_action(action);
+           
         }
     }
 
@@ -158,10 +122,11 @@ impl Battle {
     /// This function calculates the logic of the actions that is queued up for the turn. First sorting by highest speed to act first, then
     /// finding any clashes between the two teams and finally executing any actions that are non-clashing.
     pub fn resolve_actions(&mut self) {
-        // Take any actions out from Battle so that for can use it to iterate through, otherwise there is a conflict with borrowing with the
-        // for loop.
+        // Take any actions out from Battle so that for can use it to iterate through, otherwise there is a conflict with consuming with the
+        // for loop, tried doing it without, but too many headaches.
         let mut actions = std::mem::take(&mut self.actions);
         //println!("Number of actions: {}", actions.len());
+
         // sort_by_key does ascending order, so that means we sort from lowest to high. In this case with speed,
         // I want higher speed to act first, so we use reverse to sort from highest to lowest.
         // Implement speed calculation later
@@ -178,7 +143,7 @@ impl Battle {
         //println!("Number of clashes: {}", clashes.len());
 
         for (i, j) in clashes {
-            println!("Clash found: Action {} vs Action {}", i, j);
+            //println!("Clash found: Action {} vs Action {}", i, j);
             self.clash(&actions[i], &actions[j]);
             resolved[i] = true;
             resolved[j] = true;
@@ -186,7 +151,7 @@ impl Battle {
 
         // Go through and execute all non-clash actions.
         for (i, action) in actions.into_iter().enumerate() {
-            println!("Action {i}: {action:?}");
+            //println!("Action {i}: {action:?}");
             if !resolved[i] {
                 self.execute_action(action);
             }
@@ -204,33 +169,16 @@ impl Battle {
         // Left entity damage > Right Entity damage, Right takes damage and vice versa
         // A Tie keeps going until a coin rolls higher than other skill or clash reaches 99
 
-        let attacker1 = match action1.attacker.team {
-            Team::Left => &self._left_team[action1.attacker.index],
-            Team::Right => &self._right_team[action1.attacker.index],
-        };
+        let attacker1 = &mut self._left_team[action1.attacker.index];
+        let attacker2 = &mut self._right_team[action2.attacker.index];
 
-        let attacker2 = match action2.attacker.team {
-            Team::Left => &self._left_team[action2.attacker.index],
-            Team::Right => &self._right_team[action2.attacker.index],
-        };
-
-        let skill1 = attacker1.skills[action1.skill_index].clone();
-        let skill2 = attacker2.skills[action2.skill_index].clone();
+        let skill1 = &attacker1.skills[action1.skill_index];
+        let skill2 = &attacker2.skills[action2.skill_index];
 
         if skill1.health_damage > skill2.health_damage {
-            let target = match action2.attacker.team {
-                Team::Left => &mut self._left_team[action2.attacker.index],
-                Team::Right => &mut self._right_team[action2.attacker.index],
-            };
-            target.take_skill_damage(&skill1);
-        } else if skill2.health_damage > skill1.health_damage {
-            let target = match action1.attacker.team {
-                Team::Left => &mut self._left_team[action1.attacker.index],
-                Team::Right => &mut self._right_team[action1.attacker.index],
-            };
-            target.take_skill_damage(&skill2);
-        } else {
-            println!("Clash tie!");
+            attacker2.take_skill_damage(&skill1);
+        } else if skill1.health_damage < skill2.health_damage {
+            attacker1.take_skill_damage(skill2);
         }
     }
 
@@ -284,4 +232,23 @@ impl Battle {
             None
         }
     }
+}
+
+#[test]
+fn new_empty_battle() {
+    let battle = Battle::new(vec![], vec![], vec![]);
+
+    assert!(battle._left_team.is_empty());
+    assert!(battle._right_team.is_empty());
+    assert!(battle.actions.is_empty());
+}
+
+// This test can depend on what you tune for the provided const parameters.
+#[test]
+fn random_battle_is_accurate() {
+    let battle = Battle::new_random();
+
+    assert_eq!(battle._left_team.iter().count(), battle._left_team.len());
+    assert_eq!(battle._right_team.iter().count(), battle._right_team.len());
+    assert!(battle.actions.is_empty());
 }

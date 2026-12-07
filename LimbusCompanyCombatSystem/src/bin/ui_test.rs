@@ -14,5 +14,5 @@ mod entity;
 mod skills;
 
 fn main() {
-    let _ = ui::Ui::display_menu();
+    let _hi = ui::Ui::display_menu();
 }
