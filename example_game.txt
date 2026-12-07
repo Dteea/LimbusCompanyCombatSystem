@@ -1,0 +1,488 @@
+======================================================
+Welcome to the Limbus Company Combat System Simulator.
+Choose your options below:
+1. Start Random Battle
+2. Quit
+======================================================
+Please enter in an option: 1
+TURN 1
+=====BATTLE ACTIONS=====
+PLAYER
+No current actions.
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 1
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 1
+========SKILLS========
+1. NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4
+2. NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3
+3. NAME: vvjZwrxrUK DMG:: 6, STAGG_DMG:: 10
+4. Go back to character menu
+======END SKILLS======
+Please enter in an option: 2
+========TARGETS==========
+1. HnshkoYnTB
+2. Go back to skill select
+========END TARGETS MENU======
+Please enter in an option: 1
+=====BATTLE ACTIONS=====
+PLAYER
+MPKmhMOLfn -> NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3 -> HnshkoYnTB
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 3
+BEFORE
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    10    |      44      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    18    |      43      |    0     |    1     |
+
+Clash tie!
+AFTER
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    10    |      44      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    18    |      43      |    0     |    1     |
+
+TURN 2
+=====BATTLE ACTIONS=====
+PLAYER
+No current actions.
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: MSqmYgH1XO DMG:: 12, STAGG_DMG:: 1 -> CrQJzOxlSV
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 1
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 1
+========SKILLS========
+1. NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4
+2. NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3
+3. NAME: vvjZwrxrUK DMG:: 6, STAGG_DMG:: 10
+4. Go back to character menu
+======END SKILLS======
+Please enter in an option: 1
+========TARGETS==========
+1. HnshkoYnTB
+2. Go back to skill select
+========END TARGETS MENU======
+Please enter in an option: 1
+=====BATTLE ACTIONS=====
+PLAYER
+MPKmhMOLfn -> NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4 -> HnshkoYnTB
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: MSqmYgH1XO DMG:: 12, STAGG_DMG:: 1 -> CrQJzOxlSV
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 3
+BEFORE
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    10    |      44      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    18    |      43      |    0     |    1     |
+
+AFTER
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    11    |      39      |    0     |    1     |
+
+TURN 3
+=====BATTLE ACTIONS=====
+PLAYER
+No current actions.
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 1
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV (DEAD)
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 2
+character unable to act
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV (DEAD)
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 1
+========SKILLS========
+1. NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4
+2. NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3
+3. NAME: vvjZwrxrUK DMG:: 6, STAGG_DMG:: 10
+4. Go back to character menu
+======END SKILLS======
+Please enter in an option: 2
+========TARGETS==========
+1. HnshkoYnTB
+2. Go back to skill select
+========END TARGETS MENU======
+Please enter in an option: 1
+=====BATTLE ACTIONS=====
+PLAYER
+MPKmhMOLfn -> NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3 -> HnshkoYnTB
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 3
+BEFORE
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    11    |      39      |    0     |    1     |
+
+Clash tie!
+AFTER
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    11    |      39      |    0     |    1     |
+
+TURN 4
+=====BATTLE ACTIONS=====
+PLAYER
+No current actions.
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: dJyc1LUPxx DMG:: 6, STAGG_DMG:: 2 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 1
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV (DEAD)
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 1
+========SKILLS========
+1. NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4
+2. NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3
+3. NAME: vvjZwrxrUK DMG:: 6, STAGG_DMG:: 10
+4. Go back to character menu
+======END SKILLS======
+Please enter in an option: 1
+========TARGETS==========
+1. HnshkoYnTB
+2. Go back to skill select
+========END TARGETS MENU======
+Please enter in an option: 1
+=====BATTLE ACTIONS=====
+PLAYER
+MPKmhMOLfn -> NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4 -> HnshkoYnTB
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: dJyc1LUPxx DMG:: 6, STAGG_DMG:: 2 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 3
+BEFORE
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    11    |      39      |    0     |    1     |
+
+AFTER
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    4     |      35      |    0     |    1     |
+
+TURN 5
+=====BATTLE ACTIONS=====
+PLAYER
+No current actions.
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 1
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV (DEAD)
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 1
+========SKILLS========
+1. NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4
+2. NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3
+3. NAME: vvjZwrxrUK DMG:: 6, STAGG_DMG:: 10
+4. Go back to character menu
+======END SKILLS======
+Please enter in an option: 2
+========TARGETS==========
+1. HnshkoYnTB
+2. Go back to skill select
+========END TARGETS MENU======
+Please enter in an option: 1
+=====BATTLE ACTIONS=====
+PLAYER
+MPKmhMOLfn -> NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3 -> HnshkoYnTB
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 3
+BEFORE
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    4     |      35      |    0     |    1     |
+
+Clash tie!
+AFTER
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    4     |      35      |    0     |    1     |
+
+TURN 6
+=====BATTLE ACTIONS=====
+PLAYER
+No current actions.
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 1
+========CHARACTER MENU==========
+1. MPKmhMOLfn
+2. CrQJzOxlSV (DEAD)
+3. Go back to battle
+========END CHARACTER MENU======
+Please enter in an option: 1
+========SKILLS========
+1. NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4
+2. NAME: 2i3eJoEOHJ DMG:: 15, STAGG_DMG:: 3
+3. NAME: vvjZwrxrUK DMG:: 6, STAGG_DMG:: 10
+4. Go back to character menu
+======END SKILLS======
+Please enter in an option: 1
+========TARGETS==========
+1. HnshkoYnTB
+2. Go back to skill select
+========END TARGETS MENU======
+Please enter in an option: 1
+=====BATTLE ACTIONS=====
+PLAYER
+MPKmhMOLfn -> NAME: 3Kjoo12lw0 DMG:: 7, STAGG_DMG:: 4 -> HnshkoYnTB
+===== ENEMY ACTION=====
+HnshkoYnTB -> NAME: votI1RerrR DMG:: 15, STAGG_DMG:: 3 -> MPKmhMOLfn
+===== END ENEMY ACTION=====
+=====END BATTLE ACTION=====
+========BATTLE MENU==========
+1. Select Character
+2. View Battle Status
+3. End Turn
+4. Exit Battle
+========END BATTLE MENU======
+Please enter in an option: 3
+BEFORE
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    15    |      49      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    4     |      35      |    0     |    1     |
+
+AFTER
+TEAM 1
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   MPKmhMOLfn    |    0     |      46      |    0     |    7     |
+
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   CrQJzOxlSV    |    0     |      43      |    0     |    1     |
+
+TEAM 2
+|      NAME       |    HP    |  STAGGER_HP  |    SP    |  SPEED   |
+|-----------------|----------|--------------|----------|----------|
+|   HnshkoYnTB    |    4     |      35      |    0     |    1     |
+
+you lose...
+======================================================
+Welcome to the Limbus Company Combat System Simulator.
+Choose your options below:
+1. Start Random Battle
+2. Quit
+======================================================
+Please enter in an option: 2
+Exiting! Have a great day!
