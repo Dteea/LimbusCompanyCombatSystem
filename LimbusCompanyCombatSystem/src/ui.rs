@@ -2,6 +2,9 @@
 // 12/2/26
 // CS423
 
+extern crate colored;
+use colored::Colorize;
+
 use crate::{
     action::{self},
     battle::{self, Battle},
@@ -55,7 +58,7 @@ impl Ui {
     pub fn run_battle(battle: &mut Battle) {
         loop {
             println!("TURN {}", battle.turn_count);
-
+            battle.generate_actions();
             match Ui::display_battle_options(battle) {
                 BattleChoice::Exit => {
                     println!("Leaving Battle");
@@ -68,9 +71,9 @@ impl Ui {
 
                     // Lazy way just separate the player actions then generate for the right team and put it back. Bandaid solution.
                     let player_actions = std::mem::take(&mut battle.actions);
-                    battle.generate_actions();
                     battle.actions.extend(player_actions);
                     battle.resolve_actions();
+                    battle.actions.clear();
 
                     println!("AFTER");
                     Ui::display_team(battle);
@@ -95,12 +98,14 @@ impl Ui {
     /// It will return an enum to signal to the battle to end a turn or to exit.
     pub fn display_battle_options(battle: &mut Battle) -> BattleChoice {
         loop {
-            println!("========BATTLE MENU==========");
-            println!("1. Select Character");
-            println!("2. View Battle Status");
-            println!("3. End Turn");
-            println!("4. Exit Battle");
-            println!("========END BATTLE MENU======");
+            Ui::display_queued_actions(battle);
+
+            println!("{}", "========BATTLE MENU==========".bright_blue());
+            println!("{}", "1. Select Character".bright_blue());
+            println!("{}", "2. View Battle Status".bright_blue());
+            println!("{}", "3. End Turn".bright_blue());
+            println!("{}", "4. Exit Battle".bright_blue());
+            println!("{}", "========END BATTLE MENU======".bright_blue());
 
             match Ui::get_input() {
                 1 => Ui::display_character(battle),
@@ -134,9 +139,9 @@ impl Ui {
             println!("========CHARACTER MENU==========");
             for (index, characters) in battle._left_team.iter().enumerate() {
                 if characters._is_dead() {
-                    println!("{}. {} (DEAD)", index + 1, characters.name);
+                    println!("{}. {} (DEAD)", index + 1, characters.name.green());
                 } else {
-                    println!("{}. {}", index + 1, characters.name);
+                    println!("{}. {}", index + 1, characters.name.green());
                 }
             }
             println!("{}. Go back to battle", battle._left_team.len() + 1);
@@ -195,9 +200,9 @@ impl Ui {
             println!("========TARGETS==========");
             for (index, characters) in battle._right_team.iter().enumerate() {
                 if characters._is_dead() {
-                    println!("{}. {} (DEAD)", index + 1, characters.name);
+                    println!("{}. {} (DEAD)", index + 1, characters.name.red());
                 } else {
-                    println!("{}. {}", index + 1, characters.name);
+                    println!("{}. {}", index + 1, characters.name.red());
                 }
             }
             println!("{}. Go back to skill select", battle._right_team.len() + 1);
@@ -219,7 +224,7 @@ impl Ui {
                     let target = action::EntityID::new(action::Team::Right, (input - 1) as usize);
                     let action = action::Action::new(attacker, skill_index, target);
                     battle.add_action(action);
-                    println!("Added action");
+                    //println!("Added action");
                     return true;
                 }
             } else {
@@ -229,6 +234,67 @@ impl Ui {
                 );
             }
         }
+    }
+
+    pub fn display_queued_actions(battle: &Battle) {
+        let mut has_player_action = false;
+
+        println!("=====BATTLE ACTIONS=====");
+
+        println!("PLAYER");
+        for action in &battle.actions {
+            if action.attacker.team != action::Team::Left {
+                continue;
+            }
+
+            let attacker = &battle._left_team[action.attacker.index];
+            let skill = &attacker.skills[action.skill_index];
+            let target = &battle._right_team[action.target.index];
+
+            println!(
+                "{} -> {} -> {}",
+                attacker.name.green(),
+                skill,
+                target.name.red()
+            );
+            has_player_action = true;
+        }
+
+        if !has_player_action {
+            println!("No current actions.");
+        }
+
+        /*
+        println!("=====CURRENT PLAYER ACTION=====");
+        for action in &battle.actions {
+            if action.attacker.team == action::Team::Left {
+                println!(
+                    "{} -> {} -> {}",
+                    &battle._left_team[action.attacker.index].name,
+                    &battle._left_team[action.attacker.index].skills[action.skill_index],
+                    &battle._right_team[action.target.index].name
+                );
+            } else {
+                println!("No current actions.");
+                break;
+            }
+        }
+        println!("=====END CURRENT PLAYER ACTION=====");
+        */
+        println!("{}", "===== ENEMY ACTION=====".red());
+        for action in &battle.actions {
+            if action.attacker.team == action::Team::Right {
+                println!(
+                    "{} -> {} -> {}",
+                    &battle._right_team[action.attacker.index].name.red(),
+                    &battle._right_team[action.attacker.index].skills[action.skill_index],
+                    &battle._left_team[action.target.index].name.green()
+                );
+            }
+        }
+        println!("{}", "===== END ENEMY ACTION=====".red());
+
+        println!("=====END BATTLE ACTION=====");
     }
 
     // Old function when I first wrote what I thought the battle should look like, display turns out to be really difficult layout wise
@@ -253,7 +319,7 @@ impl Ui {
 
         loop {
             input.clear();
-            print!("Please enter in an option: ");
+            print!("{}", "Please enter in an option: ".bright_green());
             io::stdout().flush().unwrap();
             io::stdin().read_line(&mut input).unwrap_or_default();
             match Ui::parse_input(&input) {

@@ -3,6 +3,7 @@
 // CS423
 
 // I love random*
+use colored::Colorize;
 use rand::{RngExt, distr::Alphanumeric};
 
 const MIN_DAMAGE: u64 = 5;
@@ -11,8 +12,6 @@ const MAX_DAMAGE: u64 = 15;
 const MIN_STAGGER_DAMAGE: u64 = 1;
 const MAX_STAGGER_DAMAGE: u64 = 10;
 
-// Option to move into it's own module if I really want it.
-// *DEF move it into another file!
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Skill {
     pub name: String,
@@ -20,18 +19,24 @@ pub struct Skill {
     pub stagger_damage: u64,
 }
 
-// Pretty Print with colors in terminal for the damage!
+/// Pretty Print with colors in terminal for the damage!
 impl std::fmt::Display for Skill {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "NAME: {} DMG: {}, STAGG_DMG: {}",
-            self.name, self.health_damage, self.stagger_damage
+            "{} {} {}: {}, {}: {}",
+            "NAME:".purple(),
+            self.name.purple(),
+            "DMG:".red(),
+            self.health_damage,
+            "STAGG_DMG:".yellow(),
+            self.stagger_damage
         )
     }
 }
 
 impl Skill {
+    #[allow(unused)]
     pub fn new(name: String, health_damage: u64, stagger_damage: u64) -> Self {
         Self {
             name,
