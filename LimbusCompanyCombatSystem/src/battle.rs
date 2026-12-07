@@ -1,8 +1,8 @@
 // Doney Tran
 // 11/17/26
 
+use crate::action::*;
 use crate::entity::Entity;
-use crate::{action::*};
 use rand::RngExt;
 
 const MAX_ENTITES: u64 = 2;
@@ -22,7 +22,7 @@ pub struct Battle {
 }
 
 impl Battle {
-    // Might just get rid of this 
+    // Might just get rid of this
     #[allow(unused)]
     pub fn new(_left_team: Vec<Entity>, _right_team: Vec<Entity>, actions: Vec<Action>) -> Self {
         Self {
@@ -58,15 +58,13 @@ impl Battle {
     /// Use this function if you don't want to do any manual targeting and for testing quickly to see the battle.
     pub fn generate_actions(&mut self) {
         //
-        self.actions.clear();
+        //self.actions.clear();
 
         let mut rng = rand::rng();
 
-      
         // Right team attacks left team
         // Loop through all entities on the right team, randomly pick a skill from the 3, then find all the alive targets
         // from the left team, then queue up an action.
-
         for i in 0..self._right_team.len() {
             let skill_index = rng.random_range(0..self._right_team[i].skills.len());
 
@@ -97,10 +95,11 @@ impl Battle {
             );
 
             self.add_action(action);
-           
         }
     }
 
+    /// This function will take an action and match it with the target and the attacker. The skill is then applied to the target
+    /// which in this version, just takes the amount of damage from the skill.
     pub fn execute_action(&mut self, action: Action) {
         // Retrieve the skill from the attacker
         let skill = match action.attacker.team {
@@ -163,22 +162,39 @@ impl Battle {
     /// This function takes in two actions and expands it, finding which entity it belongs to and assigning it to attacker 1 and 2.
     /// It will then check the skill damage between the two entities and choose the one that has a higher damage value. The higher skill damage
     /// value will be subtracted to the entity that lost.
-    pub fn clash(&mut self, action1: &Action, action2: &Action) /*-> BttleResult*/
-    {
+    pub fn clash(&mut self, action1: &Action, action2: &Action) {
         // Clash logic
         // Left entity damage > Right Entity damage, Right takes damage and vice versa
         // A Tie keeps going until a coin rolls higher than other skill or clash reaches 99
 
-        let attacker1 = &mut self._left_team[action1.attacker.index];
-        let attacker2 = &mut self._right_team[action2.attacker.index];
+        // Index out of bounds bug.
+        let attacker1 = match action1.attacker.team {
+            Team::Left => &self._left_team[action1.attacker.index],
+            Team::Right => &self._right_team[action1.attacker.index],
+        };
 
-        let skill1 = &attacker1.skills[action1.skill_index];
-        let skill2 = &attacker2.skills[action2.skill_index];
+        let attacker2 = match action2.attacker.team {
+            Team::Left => &self._left_team[action2.attacker.index],
+            Team::Right => &self._right_team[action2.attacker.index],
+        };
+
+        let skill1 = attacker1.skills[action1.skill_index].clone();
+        let skill2 = attacker2.skills[action2.skill_index].clone();
 
         if skill1.health_damage > skill2.health_damage {
-            attacker2.take_skill_damage(&skill1);
-        } else if skill1.health_damage < skill2.health_damage {
-            attacker1.take_skill_damage(skill2);
+            let target = match action2.attacker.team {
+                Team::Left => &mut self._left_team[action2.attacker.index],
+                Team::Right => &mut self._right_team[action2.attacker.index],
+            };
+            target.take_skill_damage(&skill1);
+        } else if skill2.health_damage > skill1.health_damage {
+            let target = match action1.attacker.team {
+                Team::Left => &mut self._left_team[action1.attacker.index],
+                Team::Right => &mut self._right_team[action1.attacker.index],
+            };
+            target.take_skill_damage(&skill2);
+        } else {
+            println!("Clash tie!");
         }
     }
 
