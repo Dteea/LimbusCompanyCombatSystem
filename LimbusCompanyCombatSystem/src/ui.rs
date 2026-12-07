@@ -236,6 +236,9 @@ impl Ui {
         }
     }
 
+    /// This function displays the current actions of the turn, listing who is targeting who. Whenever the player
+    /// is queuing an action, it should show up under the players. Enemy targeting is also listed and highlighted red, while
+    /// players are green.
     pub fn display_queued_actions(battle: &Battle) {
         let mut has_player_action = false;
 
@@ -264,23 +267,6 @@ impl Ui {
             println!("No current actions.");
         }
 
-        /*
-        println!("=====CURRENT PLAYER ACTION=====");
-        for action in &battle.actions {
-            if action.attacker.team == action::Team::Left {
-                println!(
-                    "{} -> {} -> {}",
-                    &battle._left_team[action.attacker.index].name,
-                    &battle._left_team[action.attacker.index].skills[action.skill_index],
-                    &battle._right_team[action.target.index].name
-                );
-            } else {
-                println!("No current actions.");
-                break;
-            }
-        }
-        println!("=====END CURRENT PLAYER ACTION=====");
-        */
         println!("{}", "===== ENEMY ACTION=====".red());
         for action in &battle.actions {
             if action.attacker.team == action::Team::Right {
