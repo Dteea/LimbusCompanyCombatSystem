@@ -2,7 +2,6 @@
 // 12/2/26
 // CS423
 
-extern crate colored;
 use colored::Colorize;
 
 use crate::{
@@ -272,9 +271,9 @@ impl Ui {
             if action.attacker.team == action::Team::Right {
                 println!(
                     "{} -> {} -> {}",
-                    &battle._right_team[action.attacker.index].name.red(),
-                    &battle._right_team[action.attacker.index].skills[action.skill_index],
-                    &battle._left_team[action.target.index].name.green()
+                    battle._right_team[action.attacker.index].name.red(),
+                    battle._right_team[action.attacker.index].skills[action.skill_index],
+                    battle._left_team[action.target.index].name.green()
                 );
             }
         }
