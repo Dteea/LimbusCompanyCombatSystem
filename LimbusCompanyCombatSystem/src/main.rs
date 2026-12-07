@@ -22,6 +22,7 @@ fn random_battle() {
     // Generate a random battle
     let mut battle = Battle::new_random();
     loop {
+        // Changed battle generation to only generated for the enemy the player will be fighting, Right team in this case should always win.
         battle.generate_actions();
         battle.resolve_actions();
         battle.actions.clear();
