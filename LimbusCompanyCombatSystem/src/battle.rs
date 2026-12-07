@@ -15,8 +15,8 @@ const MAX_ENTITES: u64 = 2;
 #[derive(Debug, Clone)]
 pub struct Battle {
     pub turn_count: u64,
-    pub _left_team: Vec<Entity>,
-    pub _right_team: Vec<Entity>,
+    pub left_team: Vec<Entity>,
+    pub right_team: Vec<Entity>,
     pub actions: Vec<Action>,
     // move random function into here if implementing coins on skills.
 }
@@ -24,31 +24,33 @@ pub struct Battle {
 impl Battle {
     // Might just get rid of this
     #[allow(unused)]
-    pub fn new(_left_team: Vec<Entity>, _right_team: Vec<Entity>, actions: Vec<Action>) -> Self {
+    pub fn new(left_team: Vec<Entity>, right_team: Vec<Entity>, actions: Vec<Action>) -> Self {
         Self {
             // Turn always start at 1
             turn_count: 1,
-            _left_team,
-            _right_team,
+            left_team,
+            right_team,
             actions,
         }
     }
 
+    /// This function creates a random battle to play on. You can adjust it with the parameters and consts provided.
     pub fn new_random() -> Self {
         let mut rng = rand::rng();
 
         Self {
             turn_count: 1,
-            _left_team: (0..rng.random_range(1..=MAX_ENTITES))
+            left_team: (0..rng.random_range(1..=MAX_ENTITES))
                 .map(|_| Entity::new_random())
                 .collect(),
-            _right_team: (0..rng.random_range(1..=MAX_ENTITES))
+            right_team: (0..rng.random_range(1..=MAX_ENTITES))
                 .map(|_| Entity::new_random())
                 .collect(),
             actions: vec![],
         }
     }
 
+    /// This is a helper function to add an action to the battle struct.
     pub fn add_action(&mut self, action: Action) {
         self.actions.push(action);
     }
@@ -65,11 +67,11 @@ impl Battle {
         // Right team attacks left team
         // Loop through all entities on the right team, randomly pick a skill from the 3, then find all the alive targets
         // from the left team, then queue up an action.
-        for i in 0..self._right_team.len() {
-            let skill_index = rng.random_range(0..self._right_team[i].skills.len());
+        for i in 0..self.right_team.len() {
+            let skill_index = rng.random_range(0..self.right_team[i].skills.len());
 
             let alive_targets: Vec<usize> = self
-                ._left_team
+                .left_team
                 .iter()
                 .enumerate()
                 .filter(|(_, entity)| !entity._is_dead())
@@ -103,15 +105,15 @@ impl Battle {
     pub fn execute_action(&mut self, action: Action) {
         // Retrieve the skill from the attacker
         let skill = match action.attacker.team {
-            Team::Left => &self._left_team[action.attacker.index].skills[action.skill_index],
-            Team::Right => &self._right_team[action.attacker.index].skills[action.skill_index],
+            Team::Left => &self.left_team[action.attacker.index].skills[action.skill_index],
+            Team::Right => &self.right_team[action.attacker.index].skills[action.skill_index],
         };
 
         let skill = skill.clone();
 
         let target = match action.target.team {
-            Team::Left => &mut self._left_team[action.target.index],
-            Team::Right => &mut self._right_team[action.target.index],
+            Team::Left => &mut self.left_team[action.target.index],
+            Team::Right => &mut self.right_team[action.target.index],
         };
 
         // Apply damage
@@ -131,8 +133,8 @@ impl Battle {
         // Implement speed calculation later
         actions.sort_by_key(|action| {
             let attacker = match action.attacker.team {
-                Team::Left => &self._left_team[action.attacker.index],
-                Team::Right => &self._right_team[action.attacker.index],
+                Team::Left => &self.left_team[action.attacker.index],
+                Team::Right => &self.right_team[action.attacker.index],
             };
 
             std::cmp::Reverse(attacker.speed)
@@ -169,13 +171,13 @@ impl Battle {
 
         // Index out of bounds bug.
         let attacker1 = match action1.attacker.team {
-            Team::Left => &self._left_team[action1.attacker.index],
-            Team::Right => &self._right_team[action1.attacker.index],
+            Team::Left => &self.left_team[action1.attacker.index],
+            Team::Right => &self.right_team[action1.attacker.index],
         };
 
         let attacker2 = match action2.attacker.team {
-            Team::Left => &self._left_team[action2.attacker.index],
-            Team::Right => &self._right_team[action2.attacker.index],
+            Team::Left => &self.left_team[action2.attacker.index],
+            Team::Right => &self.right_team[action2.attacker.index],
         };
 
         let skill1 = attacker1.skills[action1.skill_index].clone();
@@ -183,14 +185,14 @@ impl Battle {
 
         if skill1.health_damage > skill2.health_damage {
             let target = match action2.attacker.team {
-                Team::Left => &mut self._left_team[action2.attacker.index],
-                Team::Right => &mut self._right_team[action2.attacker.index],
+                Team::Left => &mut self.left_team[action2.attacker.index],
+                Team::Right => &mut self.right_team[action2.attacker.index],
             };
             target.take_skill_damage(&skill1);
         } else if skill2.health_damage > skill1.health_damage {
             let target = match action1.attacker.team {
-                Team::Left => &mut self._left_team[action1.attacker.index],
-                Team::Right => &mut self._right_team[action1.attacker.index],
+                Team::Left => &mut self.left_team[action1.attacker.index],
+                Team::Right => &mut self.right_team[action1.attacker.index],
             };
             target.take_skill_damage(&skill2);
         } else {
@@ -232,8 +234,8 @@ impl Battle {
     /// the case, otherwise there are still remaining entities that can act.
     pub fn is_team_dead(&self, team: Team) -> bool {
         match team {
-            Team::Left => self._left_team.iter().all(|entity| entity._is_dead()),
-            Team::Right => self._right_team.iter().all(|entity| entity._is_dead()),
+            Team::Left => self.left_team.iter().all(|entity| entity._is_dead()),
+            Team::Right => self.right_team.iter().all(|entity| entity._is_dead()),
         }
     }
 
@@ -254,8 +256,8 @@ impl Battle {
 fn new_empty_battle() {
     let battle = Battle::new(vec![], vec![], vec![]);
 
-    assert!(battle._left_team.is_empty());
-    assert!(battle._right_team.is_empty());
+    assert!(battle.left_team.is_empty());
+    assert!(battle.right_team.is_empty());
     assert!(battle.actions.is_empty());
 }
 
@@ -264,7 +266,7 @@ fn new_empty_battle() {
 fn random_battle_is_accurate() {
     let battle = Battle::new_random();
 
-    assert_eq!(battle._left_team.iter().count(), battle._left_team.len());
-    assert_eq!(battle._right_team.iter().count(), battle._right_team.len());
+    assert_eq!(battle.left_team.iter().count(), battle.left_team.len());
+    assert_eq!(battle.right_team.iter().count(), battle.right_team.len());
     assert!(battle.actions.is_empty());
 }

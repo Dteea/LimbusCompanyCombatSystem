@@ -29,12 +29,12 @@ fn random_battle() {
 
         if let Some(winner) = battle.check_victory() {
             println!("TEAM 1");
-            for team in &battle._left_team {
+            for team in &battle.left_team {
                 println!("{}", team)
             }
 
             println!("TEAM 2");
-            for team in &battle._right_team {
+            for team in &battle.right_team {
                 println!("{}", team)
             }
             println!("{winner:?} team wins!");

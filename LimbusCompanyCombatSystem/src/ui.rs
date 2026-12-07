@@ -119,12 +119,12 @@ impl Ui {
     /// This is a helper function that loops through both teams' entities in the battle.
     pub fn display_team(battle: &Battle) {
         println!("TEAM 1");
-        for team in &battle._left_team {
+        for team in &battle.left_team {
             println!("{}", team)
         }
 
         println!("TEAM 2");
-        for team in &battle._right_team {
+        for team in &battle.right_team {
             println!("{}", team)
         }
     }
@@ -136,26 +136,26 @@ impl Ui {
     pub fn display_character(battle: &mut Battle) {
         loop {
             println!("========CHARACTER MENU==========");
-            for (index, characters) in battle._left_team.iter().enumerate() {
+            for (index, characters) in battle.left_team.iter().enumerate() {
                 if characters._is_dead() {
                     println!("{}. {} (DEAD)", index + 1, characters.name.green());
                 } else {
                     println!("{}. {}", index + 1, characters.name.green());
                 }
             }
-            println!("{}. Go back to battle", battle._left_team.len() + 1);
+            println!("{}. Go back to battle", battle.left_team.len() + 1);
             println!("========END CHARACTER MENU======");
 
             let input = Ui::get_input();
 
             // Exit
-            if input == (battle._left_team.len() + 1) as u64 {
+            if input == (battle.left_team.len() + 1) as u64 {
                 return;
             }
 
-            if input >= 1 && input <= (battle._left_team.len() as u64) {
+            if input >= 1 && input <= (battle.left_team.len() as u64) {
                 let selected_index = (input - 1) as usize;
-                if battle._left_team[selected_index]._is_dead() {
+                if battle.left_team[selected_index]._is_dead() {
                     println!("character unable to act");
                 } else if Ui::display_skill_options(battle, selected_index) {
                     return;
@@ -172,7 +172,7 @@ impl Ui {
         loop {
             // for the selected character, list what skill they can pick
             println!("========SKILLS========");
-            for (index, skill) in battle._left_team[char_index].skills.iter().enumerate() {
+            for (index, skill) in battle.left_team[char_index].skills.iter().enumerate() {
                 println!("{}. {}", index + 1, skill);
             }
             println!("4. Go back to character menu");
@@ -197,26 +197,26 @@ impl Ui {
     pub fn display_target(battle: &mut Battle, attacker_index: usize, skill_index: usize) -> bool {
         loop {
             println!("========TARGETS==========");
-            for (index, characters) in battle._right_team.iter().enumerate() {
+            for (index, characters) in battle.right_team.iter().enumerate() {
                 if characters._is_dead() {
                     println!("{}. {} (DEAD)", index + 1, characters.name.red());
                 } else {
                     println!("{}. {}", index + 1, characters.name.red());
                 }
             }
-            println!("{}. Go back to skill select", battle._right_team.len() + 1);
+            println!("{}. Go back to skill select", battle.right_team.len() + 1);
             println!("========END TARGETS MENU======");
 
             let input = Ui::get_input();
 
             // Exit
-            if input == (battle._right_team.len() + 1) as u64 {
+            if input == (battle.right_team.len() + 1) as u64 {
                 return false;
             }
 
-            if input >= 1 && input <= (battle._right_team.len() as u64) {
+            if input >= 1 && input <= (battle.right_team.len() as u64) {
                 let target_index = (input - 1) as usize;
-                if battle._right_team[target_index]._is_dead() {
+                if battle.right_team[target_index]._is_dead() {
                     println!("That enemy is already down.");
                 } else {
                     let attacker = action::EntityID::new(action::Team::Left, attacker_index);
@@ -229,7 +229,7 @@ impl Ui {
             } else {
                 println!(
                     "Please select a number from 1 to {}",
-                    battle._right_team.len() + 1
+                    battle.right_team.len() + 1
                 );
             }
         }
@@ -249,9 +249,9 @@ impl Ui {
                 continue;
             }
 
-            let attacker = &battle._left_team[action.attacker.index];
+            let attacker = &battle.left_team[action.attacker.index];
             let skill = &attacker.skills[action.skill_index];
-            let target = &battle._right_team[action.target.index];
+            let target = &battle.right_team[action.target.index];
 
             println!(
                 "{} -> {} -> {}",
@@ -271,9 +271,9 @@ impl Ui {
             if action.attacker.team == action::Team::Right {
                 println!(
                     "{} -> {} -> {}",
-                    battle._right_team[action.attacker.index].name.red(),
-                    battle._right_team[action.attacker.index].skills[action.skill_index],
-                    battle._left_team[action.target.index].name.green()
+                    battle.right_team[action.attacker.index].name.red(),
+                    battle.right_team[action.attacker.index].skills[action.skill_index],
+                    battle.left_team[action.target.index].name.green()
                 );
             }
         }
@@ -286,12 +286,12 @@ impl Ui {
     // so I think I'll keep it simple. Was gonna do all the layout stuff with the Ratatui crate.
     pub fn display_battle(battle: &Battle) {
         println!("Left Team");
-        for entity in &battle._left_team {
+        for entity in &battle.left_team {
             print!("■{} ", entity.name);
         }
         println!();
         println!("\nRight Team");
-        for entity in &battle._right_team {
+        for entity in &battle.right_team {
             print!("R■ {} ", entity.name);
         }
         println!();
