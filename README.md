@@ -16,7 +16,8 @@ The Rand crate and colored crates were used in this project. To tweak some of th
 
 ## Testing
 
-There are just a few tiny tests in most of the files. The major testing was running the program over and over and playing through the battle which took a while. A lot of the major bugs were found there and should be cleaned up now, but I can't give you a guarantee on that. I'm also not really experienced with testing or knowing what tests are good, it is just from whatever I have learned and seen so far.
+There are just a few tiny tests in most of the files. The major testing was running the program over and over and playing through the battle which took a while. A lot of the major bugs were found there and should be cleaned up now, but I can't give you a guarantee on that. I'm also not really experienced with testing or knowing what tests are good, it is just from whatever I have learned and seen so far.  
+"This game is a 1 out of 10, unoptimized, and I can't see the colors" -My very non-coding-tech friend
 
 ## Lessons
 
